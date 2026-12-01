@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>체험단 일정 달력 · 2026년 12월</title>
+<style>
+  :root{
+    --bg:#f4f6f8; --card:#ffffff; --ink:#1b2430; --sub:#5c6b7a; --line:#e3e8ee;
+    --accent:#2f6fed; --accent-soft:rgba(47,111,237,.10);
+    --ok:#1c7a4a; --ok-bg:#e7f6ee; --ok-line:#bfe6ce;
+    --blue:#2352b5; --blue-bg:#e7efff; --blue-line:#c7d8ff;
+    --warn:#8f5b0d; --warn-bg:#fff3df; --warn-line:#f2d9ac;
+    --red:#b3261e; --red-bg:#fdeaea; --red-line:#f5c6c2;
+    --gray:#6b7280; --gray-bg:#eef1f4; --gray-line:#dde2e8;
+    --row:#f7f9fb; --shadow:0 1px 2px rgba(20,30,45,.04);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#11151b; --card:#1a2029; --ink:#e8eef6; --sub:#9aa9b8; --line:#2a333f;
+      --accent:#7aa2ff; --accent-soft:rgba(122,162,255,.14);
+      --ok:#7fe0a6; --ok-bg:#14301f; --ok-line:#245438;
+      --blue:#9dbcff; --blue-bg:#16213c; --blue-line:#2b3f6b;
+      --warn:#f0c072; --warn-bg:#33260f; --warn-line:#5a431c;
+      --red:#ff9c92; --red-bg:#3a1a18; --red-line:#6a2b26;
+      --gray:#a3b0bd; --gray-bg:#222b36; --gray-line:#33404e;
+      --row:#1f2731; --shadow:none;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+    -webkit-text-size-adjust:100%;line-height:1.55}
+  .wrap{max-width:1080px;margin:0 auto;padding:22px 18px 60px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .kicker{font-size:11.5px;letter-spacing:.09em;color:var(--sub);text-transform:uppercase;margin-bottom:6px}
+  h1{font-size:25px;line-height:1.28;margin:0 0 8px;letter-spacing:-.025em}
+  .stamp{font-size:12.5px;color:var(--sub);line-height:1.6}
+  .stamp b{color:var(--ink);font-weight:650}
+  .jumps{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+  .jumps a{font-size:12px;font-weight:650;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;color:var(--accent);box-shadow:var(--shadow);white-space:nowrap}
+  .jumps a:hover{text-decoration:none;border-color:var(--accent)}
+
+  /* 요약 카운트 */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+  .chip{flex:1 1 92px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px 8px;text-align:center;box-shadow:var(--shadow)}
+  .chip b{display:block;font-size:19px;letter-spacing:-.02em;line-height:1.2}
+  .chip span{font-size:11px;color:var(--sub);display:block;margin-top:2px}
+  .chip.c-ok b{color:var(--ok)} .chip.c-warn b{color:var(--warn)}
+  .chip.c-red b{color:var(--red)} .chip.c-blue b{color:var(--blue)}
+
+  /* 유형·플랫폼 요약 */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 13px;margin:12px 0 0;box-shadow:var(--shadow)}
+  .srow{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+  .srow + .srow{border-top:1px dashed var(--line);margin-top:4px;padding-top:9px}
+  .slabel{flex:0 0 42px;font-size:11.5px;color:var(--sub);font-weight:700;padding-top:4px}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;flex:1;min-width:0}
+  .tag{font-size:11.8px;font-weight:650;border:1px solid var(--line);background:var(--row);border-radius:999px;padding:3px 9px;color:var(--sub);white-space:nowrap}
+  .tag b{color:var(--ink);font-weight:800;margin-left:2px}
+
+  /* 섹션 */
+  h2.sec{font-size:15.5px;margin:28px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;scroll-margin-top:12px}
+  h2.sec .n{font-size:11.5px;font-weight:650;color:var(--sub);background:var(--row);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+  .note{font-size:12.5px;color:var(--sub);margin:-2px 0 11px}
+
+  /* 달력 */
+  .cal-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 15px 13px;margin-top:12px;box-shadow:var(--shadow);scroll-margin-top:12px}
+  .cal-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .cal-top h2{font-size:17px;margin:0;letter-spacing:-.02em}
+  .now{font-size:12.5px;color:var(--sub)}
+  .now b{color:var(--accent);font-weight:700}
+  .toolbtn{margin-left:auto;font-size:11.5px;border:1px solid var(--line);background:var(--row);color:var(--sub);border-radius:999px;padding:4px 11px;cursor:pointer;display:inline-block;white-space:nowrap}
+  .toolbtn:hover{border-color:var(--accent);color:var(--accent)}
+  .vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;margin:0}
+  .when-on{display:none}
+  #hideCompany:checked ~ .wrap .when-off{display:none}
+  #hideCompany:checked ~ .wrap .when-on{display:inline}
+  #hideCompany:checked ~ .wrap .bd.company{display:none}
+
+  .legend{display:flex;flex-wrap:wrap;gap:5px 13px;font-size:11.5px;color:var(--sub);margin:0 0 11px}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .legend i{width:8px;height:8px;border-radius:3px;display:inline-block}
+  .lg-ok{background:#22a06b} .lg-blue{background:#3b74e6} .lg-warn{background:#e09b2d}
+  .lg-red{background:#d63b2f} .lg-gray{background:#b9c2cb}
+  .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:6px}
+  .week div{text-align:center;font-size:11.5px;font-weight:700;color:var(--sub);padding:2px 0}
+  .week div:first-child{color:#c0392b} .week div:last-child{color:#2352b5}
+  @media (prefers-color-scheme: dark){ .week div:first-child{color:#ff8a80} .week div:last-child{color:#8fb4ff} }
+  .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+  .cell{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 5px 7px;min-height:102px;
+    display:flex;flex-direction:column;overflow:hidden;scroll-margin-top:12px}
+  .cell.out{background:transparent;border-style:dashed;opacity:.5}
+  .cell.today{box-shadow:inset 0 0 0 2px var(--accent)}
+  .dhead{display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+  a.dnum,span.dnum{font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.25;display:inline-block;padding:0 5px;border-radius:6px}
+  a.dnum{color:var(--ink)}
+  a.dnum:hover{text-decoration:none;background:var(--accent-soft);color:var(--accent)}
+  span.dnum{color:var(--sub)}
+  .cell.today a.dnum{background:var(--accent);color:#fff}
+  .bds{display:flex;flex-direction:column;gap:3px}
+  .bd{display:flex;align-items:flex-start;gap:4px;font-size:10.5px;font-weight:650;line-height:1.32;padding:2px 5px;border-radius:6px;border:1px solid transparent;color:inherit}
+  .bd i{width:5px;height:5px;border-radius:50%;flex:0 0 auto;background:currentColor;opacity:.85;margin-top:4px}
+  .bd em{font-style:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+  .bd.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-line)}
+  .bd.deadline{background:var(--blue-bg);color:var(--blue);border-color:var(--blue-line)}
+  .bd.rec{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-line)}
+  .bd.check{background:var(--red-bg);color:var(--red);border-color:var(--red-line)}
+  .bd.pend{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-line);border-style:dashed}
+  .bd.company{background:var(--gray-bg);color:var(--gray);border-color:var(--gray-line);font-weight:600}
+  .bd:hover{text-decoration:none;box-shadow:0 0 0 1px currentColor inset}
+  .cal-foot{font-size:11.5px;color:var(--sub);margin:11px 0 0;line-height:1.6}
+  .cal-foot b{color:var(--ink)}
+
+  /* 동선 메모 */
+  .route ul{margin:0;padding-left:17px;font-size:12.8px}
+  .route li{margin:5px 0}
+  .route li b{font-weight:700}
+  .mini{font-size:10.5px;font-weight:750;border-radius:6px;padding:1px 7px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+
+  /* 현황 카드 */
+  .row{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gray);border-radius:12px;padding:12px 13px;margin-bottom:10px;box-shadow:var(--shadow);scroll-margin-top:14px}
+  .row.s-ok{border-left-color:var(--ok)} .row.s-warn{border-left-color:#e09b2d}
+  .row.s-blue{border-left-color:var(--blue)} .row.s-red{border-left-color:var(--red)}
+  .row:target{box-shadow:0 0 0 2px var(--accent);border-color:var(--accent);border-left-color:var(--accent)}
+  .rh{display:flex;align-items:flex-start;gap:9px;flex-wrap:wrap}
+  .dday{flex:0 0 auto;font-size:12.5px;font-weight:800;letter-spacing:-.02em;border-radius:9px;padding:4px 9px;line-height:1.2}
+  .dd-hot{background:var(--red-bg);color:var(--red)}
+  .dd-warm{background:var(--warn-bg);color:var(--warn)}
+  .dd-cool{background:var(--blue-bg);color:var(--blue)}
+  .dd-past{background:var(--red-bg);color:var(--red)}
+  .dd-none{background:var(--gray-bg);color:var(--gray);font-size:11px}
+  .rt{flex:1 1 auto;min-width:0}
+  .row-ttl{font-size:14.5px;font-weight:750;letter-spacing:-.01em;line-height:1.4}
+  .plat{font-size:10.5px;font-weight:700;color:var(--sub);background:var(--row);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:5px;vertical-align:2px;white-space:nowrap}
+  .row-sub{font-size:11.8px;color:var(--sub);margin-top:2px}
+  .badge{font-size:10.5px;font-weight:750;border-radius:999px;padding:3px 9px;white-space:nowrap;margin-left:auto}
+  .b-ok{background:var(--ok-bg);color:var(--ok)} .b-warn{background:var(--warn-bg);color:var(--warn)}
+  .b-blue{background:var(--blue-bg);color:var(--blue)} .b-red{background:var(--red-bg);color:var(--red)}
+  .b-gray{background:var(--gray-bg);color:var(--gray)}
+  .kv{display:grid;grid-template-columns:62px 1fr;gap:4px 10px;margin:10px 0 0;font-size:12.6px}
+  .kv dt{color:var(--sub);font-weight:650;font-size:12px;padding-top:1px}
+  .kv dd{margin:0;word-break:break-word}
+  .kv dd b{font-weight:750}
+  .tel{font-weight:700;white-space:nowrap}
+  .over{color:var(--red);font-weight:700}
+  .lnks{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+  .lnk{font-size:11.5px;font-weight:650;border:1px solid var(--line);background:var(--row);border-radius:7px;padding:3px 9px;color:var(--accent);white-space:nowrap;display:inline-block}
+  .lnk:hover{text-decoration:none;border-color:var(--accent)}
+  .nolink{font-size:11.5px;color:var(--sub)}
+  .memo{margin:9px 0 0;font-size:12.2px;background:var(--accent-soft);border-radius:9px;padding:7px 10px;line-height:1.55}
+  .det{margin-top:9px;border:1px dashed var(--line);border-radius:9px;background:var(--row)}
+  .det summary{list-style:none;cursor:pointer;font-size:12px;font-weight:700;color:var(--accent);padding:7px 10px;display:flex;align-items:center;gap:6px}
+  .det summary::-webkit-details-marker{display:none}
+  .det summary::before{content:"▸";font-size:10px;display:inline-block;transition:transform .15s}
+  .det[open] summary::before{transform:rotate(90deg)}
+  .det[open] summary{border-bottom:1px dashed var(--line)}
+  .det .cnt2{font-size:10.5px;color:var(--sub);font-weight:600}
+  .detbody{padding:8px 11px 10px;font-size:12.4px}
+  .detbody h4{margin:0 0 4px;font-size:11.5px;color:var(--sub);letter-spacing:.01em}
+  .detbody ul{margin:0;padding-left:16px}
+  .detbody li{margin:2px 0}
+
+  /* 조치 카드 */
+  .act{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 14px;margin-bottom:9px;box-shadow:var(--shadow)}
+  .act .hd{display:flex;gap:8px;justify-content:space-between;align-items:flex-start}
+  .act .t{font-size:14px;font-weight:750;letter-spacing:-.01em}
+  .act .t small{display:block;font-size:11.5px;font-weight:500;color:var(--sub);margin-top:2px}
+  .act p{margin:8px 0 0;font-size:12.8px}
+  .act p b{font-weight:700}
+  .act .foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--sub);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+  footer{margin-top:34px;font-size:11.5px;color:var(--sub);border-top:1px solid var(--line);padding-top:14px;line-height:1.75}
+  footer b{color:var(--ink)}
+  code{background:var(--row);border:1px solid var(--line);padding:1px 5px;border-radius:5px;font-size:11px}
+
+  /* :target 모달 (No-JS) */
+  .modal{display:none;position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:60;overflow:auto;
+    background:rgba(13,18,26,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+  .modal:target{display:flex;align-items:flex-start;justify-content:center;padding:26px 16px}
+  .mask{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;display:block;z-index:0;background:transparent}
+  .mbox{position:relative;z-index:1;background:var(--card);width:100%;max-width:520px;border-radius:16px;padding:18px 18px 20px;
+    box-shadow:0 18px 50px rgba(10,16,26,.28);scroll-margin-top:20px}
+  .mx{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:var(--row);color:var(--sub);
+    display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1}
+  .mx:hover{text-decoration:none;background:var(--line);color:var(--ink)}
+  .m-pills{display:flex;flex-wrap:wrap;gap:5px;padding-right:34px;margin-bottom:8px}
+  .p{font-size:10.5px;font-weight:750;border-radius:999px;padding:3px 9px;background:var(--row);color:var(--sub);border:1px solid var(--line);white-space:nowrap}
+  .mbox h2{font-size:19px;margin:0 0 4px;letter-spacing:-.02em;line-height:1.35}
+  .msub{font-size:12px;color:var(--sub);margin-bottom:10px}
+  .dl{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--row);border:1px solid var(--line);
+    border-radius:10px;padding:9px 11px;margin-bottom:6px;color:inherit}
+  .dl:hover{text-decoration:none;border-color:var(--accent)}
+  .dl.static{cursor:default}
+  .dl i{width:8px;height:8px;border-radius:3px;flex:0 0 auto}
+  .i-ok{background:#22a06b} .i-deadline{background:#3b74e6} .i-rec{background:#e09b2d}
+  .i-check{background:#d63b2f} .i-gray{background:#b9c2cb}
+  .dl .txt{flex:1;min-width:0}
+  .dl .tt{font-size:13px;font-weight:700;line-height:1.4}
+  .dl .ss{font-size:11.5px;color:var(--sub);margin-top:1px}
+  .dl .go{font-size:11.5px;color:var(--accent);font-weight:700;white-space:nowrap}
+  .mfoot{margin:12px 0 0;font-size:11.5px;color:var(--sub)}
+  .mlinks{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 10px 18px}
+  .mlink{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--accent);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .mlink:hover{text-decoration:none;border-color:var(--accent);background:var(--accent-soft)}
+  .mlink.map{color:var(--ok);border-color:var(--ok-line)}
+  .mlink.map:hover{border-color:var(--ok)}
+  .backtop{margin:16px 0 0;text-align:center;font-size:12px}
+  .backtop a{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 14px;font-weight:650;box-shadow:var(--shadow)}
+  .backtop a:hover{text-decoration:none;border-color:var(--accent)}
+
+  /* 모바일 */
+  @media (max-width:700px){
+    .wrap{padding:16px 8px 46px}
+    h1{font-size:21px}
+    .stamp{font-size:12px}
+    .chips{gap:7px;margin-top:14px}
+    .chip{flex:1 1 calc(50% - 7px);padding:9px 6px}
+    .chip b{font-size:17px}
+    .chip span{font-size:10.5px}
+    .panel{padding:9px 11px}
+    .cal-card{padding:9px 6px 10px;border-radius:14px}
+    .cal-top h2{font-size:15.5px}
+    .now{font-size:11.5px}
+    .toolbtn{font-size:10.5px;padding:3px 9px}
+    .legend{font-size:10.5px;gap:4px 8px;margin-bottom:8px}
+    .grid,.week{gap:2px}
+    .week div{font-size:10.5px;padding:2px 0}
+    .cell{min-height:54px;padding:3px 1px 4px;border-radius:7px;align-items:stretch}
+    .dhead{margin-bottom:3px;justify-content:center}
+    a.dnum,span.dnum{font-size:11px;padding:0 2px}
+    .bds{display:flex;flex-direction:column;gap:2px;min-width:0}
+    .bd{font-size:9px;font-weight:700;line-height:1.15;padding:2px 1px;border-radius:4px;gap:0;min-width:0}
+    .bd i{display:none}
+    .bd em{-webkit-line-clamp:3;letter-spacing:-.01em;overflow-wrap:anywhere;word-break:keep-all}
+    .row{padding:11px}
+    .row-ttl{font-size:14px}
+    .badge{margin-left:0}
+    h2.sec{margin:24px 0 9px}
+    .kv{grid-template-columns:54px 1fr;gap:3px 8px;font-size:12.4px}
+    .kv dt{font-size:11.5px}
+    .route ul{font-size:12.2px}
+    .act .hd{flex-direction:column;gap:5px}
+    .modal:target{align-items:flex-end;padding:0}
+    .mbox{max-width:100%;border-radius:18px 18px 0 0;max-height:88vh;overflow:auto;padding:18px 15px 24px}
+  }
+  @media (max-width:380px){
+    .wrap{padding:14px 6px 44px}
+    .cal-card{padding:8px 5px 9px}
+    .cell{min-height:50px;padding:2px 1px 3px}
+    a.dnum,span.dnum{font-size:10.5px}
+    .bd{font-size:8px;padding:2px 1px;line-height:1.12}
+    .srow{flex-direction:column;gap:4px}
+    .slabel{padding-top:0}
+  }
+</style>
+</head>
+<body>
+<input type="checkbox" id="hideCompany" class="vh" aria-label="회사 일정 숨기기">
+<div class="wrap">
+
+  <header>
+    <div class="kicker">체험단 통합 관리 · 6개 플랫폼 · 11건</div>
+    <h1>📅 12월 체험단 일정 달력</h1>
+    <div class="stamp">데이터 기준 <b>2026-12-01 18:35</b> · 오늘 <b>12/1(화)</b> · D-day는 <b>12/1(화)</b> 기준으로 계산해 파일에 적어 뒀어.</div>
+    <div class="jumps">
+      <a href="#cal">🗓 달력</a>
+      <a href="#route">🚗 동선 메모</a>
+      <a href="#list">📋 전체 현황 11건</a>
+      <a href="#acts">🚨 당장 조치</a>
+    </div>
+  </header>
+
+  <div class="chips">
+    <div class="chip"><b>11</b><span>전체 진행중·대기</span></div>
+    <div class="chip c-ok"><b>2</b><span>방문 예약 확정</span></div>
+    <div class="chip c-warn"><b>3</b><span>예약 필요·확인중</span></div>
+    <div class="chip c-blue"><b>3</b><span>배송·온라인</span></div>
+    <div class="chip c-red"><b>3</b><span>긴급 확인 필요</span></div>
+  </div>
+
+  <section class="panel" aria-label="유형·플랫폼 요약">
+    <div class="srow">
+      <span class="slabel">유형</span>
+      <div class="tags">
+        <span class="tag">방문형 <b>5</b></span>
+        <span class="tag">배송·온라인 <b>3</b></span>
+        <span class="tag">확인·조치필요 <b>3</b></span>
+      </div>
+    </div>
+    <div class="srow">
+      <span class="slabel">플랫폼</span>
+      <div class="tags">
+        <span class="tag">리뷰노트 <b>1</b></span>
+        <span class="tag">디너의여왕 <b>1</b></span>
+        <span class="tag">포포몬 <b>4</b></span>
+        <span class="tag">강남맛집 <b>2</b></span>
+        <span class="tag">모두의체험단 <b>2</b></span>
+        <span class="tag">체험뷰 <b>1</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 달력 ======================= -->
+  <section class="cal-card" id="cal">
+    <div class="cal-top">
+      <h2>2026년 12월</h2>
+      <div class="now">오늘 <b>12/1(화)</b></div>
+      <label class="toolbtn" for="hideCompany"><span class="when-off">회사 일정 숨기기</span><span class="when-on">회사 일정 보이기</span></label>
+    </div>
+    <div class="legend">
+      <span><i class="lg-ok"></i>방문 예약 확정</span>
+      <span><i class="lg-blue"></i>리뷰 마감일</span>
+      <span><i class="lg-warn"></i>추천 방문·오늘</span>
+      <span><i class="lg-red"></i>확인 필요</span>
+      <span><i class="lg-gray"></i>회사 일정(방문 피할 날)</span>
+    </div>
+    <div class="week"><div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div></div>
+
+    <div class="grid" role="grid" aria-label="2026년 12월 달력">
+
+      <!-- 1주 -->
+      <div class="cell out"><span class="dnum">29</span></div>
+      <div class="cell out"><span class="dnum">30</span></div>
+
+      <div class="cell today">
+        <div class="dhead"><a class="dnum" href="#day-12-01" title="12/1(화) 일정 보기">1</a></div>
+        <div class="bds">
+          <a class="bd rec" href="#day-12-01" title="오늘 · 신규 선정 2건 예약 시작 (링크 바로가기)"><i></i><em>신규 2건 예약</em></a>
+        </div>
+      </div>
+
+      <div class="cell">
+        <div class="dhead"><span class="dnum">2</span></div>
+      </div>
+
+      <div class="cell">
+        <div class="dhead"><a class="dnum" href="#day-12-03" title="12/3(목) 일정 보기">3</a></div>
+        <div class="bds">
+          <a class="bd company" href="#day-12-03" title="보안의 날 · 세미나"><i></i><em>보안의날·세미나</em></a>
+        </div>
+      </div>
+
+      <div class="cell">
+        <div class="dhead"><span class="dnum">4</span></div>
+      </div>
+
+      <div class="cell">
+        <div class="dhead"><a class="dnum" href="#day-12-05" title="12/5(토) 일정 보기">5</a></div>
+        <div class="bds">
+          <a class="bd ok" href="#day-12-05" title="13:00 타이어뱅크 서일산점 (탭하면 캠페인·지도 링크)"><i></i><em>13:00 타이어뱅크</em></a>
+        </div>
+      </div>
+
+      <!-- 2주 -->
+      <div class="cell">
+        <div class="dhead"><a class="dnum" href="#day-12-06" title="12/6(일) 일정 보기">6</a></div>
+        <div class="bds">
+          <a class="bd ok" href="#day-12-06" title="15:00 크레이지버거 (예약 확정 · 1423238879 · 2명)"><i></i><em>15:00 크레이지버거 확정</em></a>
+          <a class="bd pend" href="#day-12-06" title="17:30 김숙성 (신청 · 업체 확인중 · 1423240362 · 2명)"><i></i><em>17:30 김숙성 신청(확인중)</em></a>
+        </div>
+      </div>
+
+      <div class="cell">
+        <div class="dhead"><a class="dnum" href="#day-12-07" title="12/7(월) 일정 보기">7</a></div>
+        <div class="bds">
+          <a class="bd deadline" href="#day-12-07" title="모니카 다이어리 마감 (탭하면 캠페인 링크)"><i></i><em>모니카(다이어리) 마감</em></a>
+        </div>
+      </div>
+
+      <div class="cell">
+        <div class="dhead"><a class="dnum" href="#day-12-08" title="12/8(화) 일정 보기">8</a></div>
+        <div class="bds">
+          <a class="bd company" href="#day-12-08" title="팀 회식"><i></i><em>팀 회식</em></a>
+        </div>
+      </div>
+
+      <div class="cell">
+        <div class="dhead"><span class="dnum">9</span></div>
+      </div>
+
+      <div class="cell">
+        <div class="dhead"><a class="dnum" href="#day-12-10" title="12/10(목) 일정 보기">10</a></div>
+        <div class="bds">
+          <a class="bd check" href="#day-12-10" title="체험뷰 점집 7건 마감(예정)"><i></i><em>점집7건 마감(예정)</em></a>
+        </div>
+      </div>
+
+      <div class="cell">
+        <div class="dhead"><a class="dnum" href="#day-12-11" title="12/11(금) 일정 보기">11</a></div>
+        <div class="bds">
+          <a class="bd deadline" href="#day-12-11" title="타이어뱅크 마감 (탭하면 캠페인·지도 링크)"><i></i><em>타이어뱅크 마감</em></a>
+          <a class="bd company" href="#day-12-11" title="송년회"><i></i><em>송년회</em></a>
+        </div>
+      </div>
+
+      <div class="cell">
+        <div class="dhead"><span class="dnum">12</span></div>
+      </div>
+
+      <!-- 3주 -->
+      <div class="cell">
+        <div class="dhead"><span class="dnum">13</span></div>
+      </div>
+
+      <div class="cell">
+        <div class="dhead"><a class="dnum" href="#day-12-14" title="12/14(월) 일정 보기">14</a></div>
+        <div class="bds">
+          <a class="bd deadline" href="#day-12-14" title="김숙성 마감 (탭하면 캠페인·지도 링크)"><i></i><em>김숙성 마감</em></a>
+        </div>
+      </div>
+
+      <div class="cell">
+        <div class="dhead"><a class="dnum" href="#day-12-15" title="12/15(화) 일정 보기">15</a></div>
+        <div class="bds">
+          <a class="bd deadline" href="#day-12-15" title="크레이지버거 마감 (탭하면 캠페인·지도 링크)"><i></i><em>크레이지버거 마감</em></a>
+          <a class="bd company" href="#day-12-15" title="발표 · 팀 회식"><i></i><em>발표·회식</em></a>
+        </div>
+      </div>
+
+      <div class="cell">
+        <div class="dhead"><a class="dnum" href="#day-12-16" title="12/16(수) 일정 보기">16</a></div>
+        <div class="bds">
+          <a class="bd deadline" href="#day-12-16" title="능곡닭발 마감 (탭하면 캠페인·지도 링크)"><i></i><em>능곡닭발 마감</em></a>
+        </div>
+      </div>
+
+      <div class="cell">
+        <div class="dhead"><a class="dnum" href="#day-12-17" title="12/17(목) 일정 보기">17</a></div>
+        <div class="bds">
+          <a class="bd deadline" href="#day-12-17" title="월급스터디 마감 (탭하면 캠페인 링크)"><i></i><em>월급스터디 마감</em></a>
+        </div>
+      </div>
+
+      <div class="cell">
+        <div class="dhead"><span class="dnum">18</span></div>
+      </div>
+
+      <div class="cell">
+        <div class="dhead"><span class="dnum">19</span></div>
+      </div>
+
+      <!-- 4주 -->
+      <div class="cell">
+        <div class="dhead"><a class="dnum" href="#day-12-20" title="12/20(일) 일정 보기">20</a></div>
+        <div class="bds">
+          <a class="bd deadline" href="#day-12-20" title="마이인 마감 (탭하면 캠페인 링크)"><i></i><em>마이인 마감</em></a>
+        </div>
+      </div>
+
+      <div class="cell">
+        <div class="dhead"><span class="dnum">21</span></div>
+      </div>
+
+      <div class="cell">
+        <div class="dhead"><a class="dnum" href="#day-12-22" title="12/22(화) 일정 보기">22</a></div>
+        <div class="bds">
+          <a class="bd deadline" href="#day-12-22" title="머이머이 마감 (탭하면 캠페인·지도 링크)"><i></i><em>머이머이 마감</em></a>
+        </div>
+      </div>
+
+      <div class="cell">
+        <div class="dhead"><span class="dnum">23</span></div>
+      </div>
+
+      <div class="cell">
+        <div class="dhead"><span class="dnum">24</span></div>
+      </div>
+
+      <div class="cell">
+        <div class="dhead"><span class="dnum">25</span></div>
+      </div>
+
+      <div class="cell">
+        <div class="dhead"><span class="dnum">26</span></div>
+      </div>
+
+      <!-- 5주 -->
+      <div class="cell">
+        <div class="dhead"><span class="dnum">27</span></div>
+      </div>
+
+      <div class="cell">
+        <div class="dhead"><span class="dnum">28</span></div>
+      </div>
+
+      <div class="cell">
+        <div class="dhead"><span class="dnum">29</span></div>
+      </div>
+
+      <div class="cell">
+        <div class="dhead"><span class="dnum">30</span></div>
+      </div>
+
+      <div class="cell">
+        <div class="dhead"><span class="dnum">31</span></div>
+      </div>
+
+      <div class="cell out"><span class="dnum">1</span></div>
+      <div class="cell out"><span class="dnum">2</span></div>
+
+    </div>
+
+    <p class="cal-foot">날짜 숫자든 일정 배지든 누르면 그 날 일정이 위로 떠오르고, 거기서 <b>체험단 페이지·네이버지도 버튼</b>으로 바로 이동할 수 있어. 자세한 마감·미션은 버튼 옆 <b>상세 ›</b>로 전체 현황 카드에 연결돼. 회사 일정은 오른쪽 버튼으로 숨길 수 있어.</p>
+  </section>
+
+  <!-- ======================= 동선 메모 ======================= -->
+  <section class="cal-card" id="route">
+    <div class="cal-top"><h2>🚗 12월 동선 메모 <span class="mini">내 제안</span></h2></div>
+    <ul>
+      <li><b>12/5(토)</b> 13:00 타이어뱅크 서일산점 — 토요일 오후 한 번에 처리. (국수사랑 7차는 업체 폐업 확인으로 취소 — 일정에서 뺐어.)</li>
+      <li><b>12/6(일)</b>은 <b>15:00 크레이지버거 밤리단길점</b>(예약 확정) → <b>17:30 김숙성 화정점</b>(신청·업체 확인중) 두 곳 연속 — 같은 지역이라 한 동선으로 묶여 있어.</li>
+      <li><b>머이머이</b>(18:00~23:30)와 <b>능곡닭발</b>(18:00~24:00)은 평일 밤도 가능 — 아직 예약이 남은 방문형이야.</li>
+      <li><b>피할 날</b>: 12/3 보안의 날·세미나, 12/8 팀 회식, 12/11 송년회, 12/15 발표·팀 회식.</li>
+    </ul>
+  </section>
+
+  <!-- ======================= 전체 현황 12건 ======================= -->
+  <h2 class="sec" id="list">마감일순 전체 현황 <span class="n">11건</span></h2>
+  <p class="note">왼쪽 띠 색 = 상태 · D-day는 12/1(화) 기준 · 긴 미션은 <b>미션·상세 보기</b>를 펼치면 보여.</p>
+
+  <!-- 1. 바이운 -->
+  <article class="row s-red" id="item-baun">
+    <div class="rh">
+      <span class="dday dd-past">D+13</span>
+      <div class="rt">
+        <div class="row-ttl">바이운 사주·궁합 체험단<span class="plat">모두의체험단</span></div>
+        <div class="row-sub">확인·조치필요 · 온라인 기자단</div>
+      </div>
+      <span class="badge b-red">기한 경과 · 선정 취소 요청 필요</span>
+    </div>
+    <dl class="kv">
+      <dt>마감</dt><dd>11/18(수) <span class="over">이미 경과</span></dd>
+      <dt>예약·문의</dt><dd>업체 또는 모단 메시지함 · <a class="tel" href="tel:01071137213">010-7113-7213</a></dd>
+    </dl>
+    <div class="lnks">
+      <a class="lnk" href="https://modan.kr/mypage/applications?status=selected" target="_blank" rel="noopener">모단 신청내역 열기 ↗</a>
+    </div>
+    <p class="memo">💬 리뷰 마감 11/18 경과. 업체에 선정 취소를 요청할지 확인 대기 중이야.</p>
+  </article>
+
+  <!-- 2. marstaurant -->
+  <article class="row s-red" id="item-mars">
+    <div class="rh">
+      <span class="dday dd-none">기한 없음</span>
+      <div class="rt">
+        <div class="row-ttl">marstaurant 우주과학 체험단<span class="plat">모두의체험단</span></div>
+        <div class="row-sub">확인·조치필요 · 온라인 기자단</div>
+      </div>
+      <span class="badge b-red">검수 완료 · 문구 확인 필요</span>
+    </div>
+    <dl class="kv">
+      <dt>마감</dt><dd>마감일 없음 — 플랫폼에서 확인 필요</dd>
+    </dl>
+    <div class="lnks">
+      <a class="lnk" href="https://modan.kr/mypage/applications?status=selected" target="_blank" rel="noopener">모단 신청내역에서 글 열기 ↗</a>
+    </div>
+    <p class="memo">💬 11/28 검수 완료. '유료광고 포함' 문구 자동인식 누락 알림 확인 필요.</p>
+  </article>
+
+  <!-- 3. 모니카 다이어리 -->
+  <article class="row s-blue" id="item-monica1">
+    <div class="rh">
+      <span class="dday dd-warm">D-6</span>
+      <div class="rt">
+        <div class="row-ttl">모니카의머니레시피 굿노트 재무다이어리<span class="plat">포포몬</span></div>
+        <div class="row-sub">배송·온라인 · 블로그</div>
+      </div>
+      <span class="badge b-blue">배송 완료 — 리뷰 링크 제출만</span>
+    </div>
+    <dl class="kv">
+      <dt>마감</dt><dd>12/07(월)</dd>
+      <dt>제공</dt><dd>2만원 상당 재무다이어리</dd>
+    </dl>
+    <div class="lnks">
+      <a class="lnk" href="https://popomon.com/next/campaign/350630" target="_blank" rel="noopener">포포몬 캠페인 #350630 ↗</a>
+    </div>
+    <p class="memo">💬 제품은 이미 받았고 리뷰 링크 제출만 남았어.</p>
+    <details class="det">
+      <summary>미션·상세 보기 <span class="cnt2">4개 항목</span></summary>
+      <div class="detbody">
+        <h4>미션</h4>
+        <ul>
+          <li>본문 1,300자 이상</li>
+          <li>사진 + 영상 10장 이상</li>
+          <li>지도·인스타 링크</li>
+          <li>스폰서 배너</li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <!-- 4. 체험뷰 -->
+  <article class="row s-red" id="item-cheb">
+    <div class="rh">
+      <span class="dday dd-cool">D-9</span>
+      <div class="rt">
+        <div class="row-ttl">점집 기자단 7건<span class="plat">체험뷰</span></div>
+        <div class="row-sub">확인·조치필요 · 온라인 기자단</div>
+      </div>
+      <span class="badge b-red">오탈퇴 · 복구 문의 대기</span>
+    </div>
+    <dl class="kv">
+      <dt>마감</dt><dd>12/10(목) <span style="color:var(--sub);font-weight:600">예정 · 복구 후 확정</span></dd>
+      <dt>예약·문의</dt><dd>체험뷰 고객센터</dd>
+    </dl>
+    <div class="lnks">
+      <span class="nolink">연결된 링크 없음 — 플랫폼에서 직접 확인 필요</span>
+    </div>
+    <p class="memo">💬 실수로 탈퇴해서 복구 문의 답변 대기 중. 마감은 12/10 예정(복구 후 확정).</p>
+  </article>
+
+  <!-- 5. 타이어뱅크 -->
+  <article class="row s-ok" id="item-tire">
+    <div class="rh">
+      <span class="dday dd-cool">D-10</span>
+      <div class="rt">
+        <div class="row-ttl">타이어뱅크 서일산점<span class="plat">리뷰노트</span></div>
+        <div class="row-sub">방문형 · 블로그</div>
+      </div>
+      <span class="badge b-ok">방문 예약 확정</span>
+    </div>
+    <dl class="kv">
+      <dt>마감</dt><dd>12/11(금)</dd>
+      <dt>방문</dt><dd><b>12/5(토) 13:00</b> · 어머니 차량</dd>
+      <dt>제공</dt><dd>휠밸런스 / 공기압 / 펑크수리 / 위치교환 중 택1 (공기압은 냉간 42psi 권장)</dd>
+      <dt>이용</dt><dd>월~토 09:00~18:00 · 예약제 아님(당일 방문 가능)</dd>
+      <dt>주소</dt><dd>경기 고양시 일산서구 덕이로 282-2</dd>
+      <dt>예약·문의</dt><dd>매장 · <a class="tel" href="tel:01062465818">010-6246-5818</a></dd>
+    </dl>
+    <div class="lnks">
+      <a class="lnk" href="https://www.reviewnote.co.kr/campaigns/1543527" target="_blank" rel="noopener">리뷰노트 캠페인 ↗</a>
+      <a class="lnk" href="https://map.naver.com/p/search/%ED%83%80%EC%9D%B4%EC%96%B4%EB%B1%85%ED%81%AC%20%EC%84%9C%EC%9D%BC%EC%82%B0%EC%A0%90" target="_blank" rel="noopener">네이버지도 ↗</a>
+    </div>
+    <p class="memo">💬 개인 구글 캘린더 등록 + 어머니께 전달 완료. 12/5(토) 13:00 방문.</p>
+    <details class="det">
+      <summary>미션·상세 보기 <span class="cnt2">5개 항목</span></summary>
+      <div class="detbody">
+        <h4>미션</h4>
+        <ul>
+          <li>블로그 1,000자 이상</li>
+          <li>사진 15장 이상</li>
+          <li>동영상·GIF 1개</li>
+          <li>네이버지도 첨부</li>
+          <li>공정위 표기</li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <!-- 6. 김숙성 -->
+  <article class="row s-warn" id="item-kim">
+    <!-- 12/6(일) 17:30 네이버 예약 신청 · 업체 확인중 -->
+    <div class="rh">
+      <span class="dday dd-cool">D-13</span>
+      <div class="rt">
+        <div class="row-ttl">김숙성 화정점<span class="plat">강남맛집</span></div>
+        <div class="row-sub">방문형 · 블로그</div>
+      </div>
+      <span class="badge b-warn">예약 신청 · 업체 확인중</span>
+    </div>
+    <dl class="kv">
+      <dt>마감</dt><dd>12/14(월)</dd>
+      <dt>방문</dt><dd><b>12/6(일) 17:30</b> · 2명 · 예약번호 1423240362</dd>
+      <dt>제공</dt><dd>4만원 체험권</dd>
+      <dt>이용</dt><dd>연중무휴 · 18시 이전 또는 21시 이후 네이버 예약(2~3일 전 예약)</dd>
+      <dt>예약·문의</dt><dd>네이버 예약으로 진행</dd>
+    </dl>
+    <div class="lnks">
+      <a class="lnk" href="https://xn--939au0g4vj8sq.net/mypage" target="_blank" rel="noopener">강남맛집 마이페이지 ↗</a>
+      <a class="lnk" href="https://naver.me/IxsmpyhF" target="_blank" rel="noopener">네이버지도 ↗</a>
+    </div>
+    <p class="memo">💬 12/6(일) 17:30 네이버 예약 신청(2명) 완료 · 업체 확인중. 개인 구글 캘린더 등록 완료.</p>
+  </article>
+
+  <!-- 7. 크레이지버거 -->
+  <article class="row s-ok" id="item-burger">
+    <div class="rh">
+      <span class="dday dd-cool">D-14</span>
+      <div class="rt">
+        <div class="row-ttl">크레이지버거 밤가시마을 밤리단길점<span class="plat">포포몬</span></div>
+        <div class="row-sub">방문형 · 블로그 + 영수증</div>
+      </div>
+      <span class="badge b-ok">방문 예약 확정</span>
+    </div>
+    <dl class="kv">
+      <dt>마감</dt><dd>12/15(화)</dd>
+      <dt>방문</dt><dd><b>12/6(일) 15:00</b> · 2명 · 예약번호 1423238879</dd>
+      <dt>제공</dt><dd>3만원 식사권</dd>
+      <dt>이용</dt><dd>월~일 14:00~19:00</dd>
+      <dt>예약·문의</dt><dd>네이버 플레이스 사전 예약 필수 · 메모란에 '포포몬/성함/닉네임' · 당일 예약·포장 불가</dd>
+    </dl>
+    <div class="lnks">
+      <a class="lnk" href="https://popomon.com/next/campaign/351423" target="_blank" rel="noopener">포포몬 캠페인 #351423 ↗</a>
+      <a class="lnk" href="https://naver.me/FvEiAUr5" target="_blank" rel="noopener">네이버지도 ↗</a>
+    </div>
+    <p class="memo">💬 캠페인 #351423. 12/6(일) 15:00 네이버 예약 확정(1423238879, 2명) · 개인 구글 캘린더 등록 완료.</p>
+  </article>
+
+  <!-- 8. 능곡닭발 -->
+  <article class="row s-warn" id="item-dakbal">
+    <div class="rh">
+      <span class="dday dd-cool">D-15</span>
+      <div class="rt">
+        <div class="row-ttl">능곡닭발 D.B.B 행신본점 15차<span class="plat">디너의여왕</span></div>
+        <div class="row-sub">방문형 · 네이버 클립</div>
+      </div>
+      <span class="badge b-warn">신규 선정 · 예약 필요</span>
+    </div>
+    <dl class="kv">
+      <dt>마감</dt><dd>12/16(수)</dd>
+      <dt>제공</dt><dd>3만5천원 식사권 (2인 기준)</dd>
+      <dt>이용</dt><dd>18:00~24:00 · 연중무휴</dd>
+      <dt>예약·문의</dt><dd>2~3일 전 전화 예약 필수 · <a class="tel" href="tel:01091760770">010-9176-0770</a><br>전화할 때 "디너의여왕 당첨자"라고 밝힐 것</dd>
+    </dl>
+    <div class="lnks">
+      <a class="lnk" href="https://dinnerqueen.net/taste/1661881" target="_blank" rel="noopener">디너의여왕 캠페인 ↗</a>
+      <a class="lnk" href="https://naver.me/GQSA5T8X" target="_blank" rel="noopener">네이버지도 ↗</a>
+    </div>
+    <p class="memo">💬 12/1 신규 선정 · 초대권 사용기간 12/02~12/16.</p>
+    <details class="det">
+      <summary>미션·상세 보기 <span class="cnt2">3개 항목</span></summary>
+      <div class="detbody">
+        <h4>미션</h4>
+        <ul>
+          <li>네이버 클립 20초 이상 영상 (모바일 앱으로 등록 필수)</li>
+          <li>플레이스 장소 버튼</li>
+          <li>#협찬 맨 앞</li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <!-- 9. 월급스터디 -->
+  <article class="row s-blue" id="item-monica2">
+    <div class="rh">
+      <span class="dday dd-cool">D-16</span>
+      <div class="rt">
+        <div class="row-ttl">모니카의머니레시피 2030 월급스터디<span class="plat">포포몬</span></div>
+        <div class="row-sub">배송·온라인 · 블로그</div>
+      </div>
+      <span class="badge b-gray">배송 전 · 미확인</span>
+    </div>
+    <dl class="kv">
+      <dt>마감</dt><dd>12/17(목)</dd>
+      <dt>제공</dt><dd>7.5만원 상당</dd>
+    </dl>
+    <div class="lnks">
+      <a class="lnk" href="https://popomon.com/next/campaign/352595" target="_blank" rel="noopener">포포몬 캠페인 #352595 ↗</a>
+    </div>
+    <p class="memo">💬 캠페인 #352595. 배송 상태와 미션 조건은 포포몬에서 확인 필요.</p>
+  </article>
+
+  <!-- 10. 마이인 -->
+  <article class="row s-blue" id="item-myin">
+    <div class="rh">
+      <span class="dday dd-cool">D-19</span>
+      <div class="rt">
+        <div class="row-ttl">마이인 온라인 강점검사·정밀보고서<span class="plat">포포몬</span></div>
+        <div class="row-sub">배송·온라인 · 블로그 + 자사웹</div>
+      </div>
+      <span class="badge b-gray">배송 전 · 미확인</span>
+    </div>
+    <dl class="kv">
+      <dt>마감</dt><dd>12/20(일)</dd>
+      <dt>제공</dt><dd>6.8만원 상당</dd>
+      <dt>이용</dt><dd>열람 가능일부터 14일 내 마감</dd>
+    </dl>
+    <div class="lnks">
+      <a class="lnk" href="https://popomon.com/next/campaign/354307" target="_blank" rel="noopener">포포몬 캠페인 #354307 ↗</a>
+    </div>
+    <p class="memo">💬 캠페인 #354307. 플랫폼 메시지함 확인 필요.</p>
+  </article>
+
+  <!-- 11. 머이머이 -->
+  <article class="row s-warn" id="item-moui">
+    <div class="rh">
+      <span class="dday dd-cool">D-21</span>
+      <div class="rt">
+        <div class="row-ttl">머이머이 (덕은동)<span class="plat">강남맛집</span></div>
+        <div class="row-sub">방문형 · 블로그</div>
+      </div>
+      <span class="badge b-warn">신규 선정 · 예약 필요</span>
+    </div>
+    <dl class="kv">
+      <dt>마감</dt><dd>12/22(화)</dd>
+      <dt>제공</dt><dd>5만원 체험권</dd>
+      <dt>이용</dt><dd>18:00~23:30 체험 가능</dd>
+      <dt>예약·문의</dt><dd>전화 문의 · <a class="tel" href="tel:01075729809">010-7572-9809</a></dd>
+    </dl>
+    <div class="lnks">
+      <a class="lnk" href="https://xn--939au0g4vj8sq.net/mypage" target="_blank" rel="noopener">강남맛집 마이페이지 ↗</a>
+      <a class="lnk" href="https://naver.me/IGJPvidF" target="_blank" rel="noopener">네이버지도 ↗</a>
+    </div>
+    <p class="memo">💬 12/1 신규 선정. 일요일 영업 여부는 예약할 때 확인 필요.</p>
+  </article>
+
+  <p class="backtop"><a href="#cal">↑ 달력으로 돌아가기</a></p>
+
+  <!-- ======================= 조치 3건 ======================= -->
+  <h2 class="sec" id="acts">지금 당장 챙길 조치 / 메모 <span class="n">3건</span></h2>
+
+  <div class="act">
+    <div class="hd">
+      <div class="t">🚨 바이운 사주·궁합 체험단<small>모두의체험단 · 온라인 기자단</small></div>
+      <span class="badge b-red">기한 경과</span>
+    </div>
+    <p>리뷰 마감이 <b>11/18</b>로 이미 지났어. 업체(<b>010-7113-7213</b>)나 모단 메시지함으로 <b>선정 취소 요청</b>을 보낼지 정해줘 — 보내기로 하면 문안 만들어서 보여줄게.</p>
+    <div class="foot">
+      <a class="lnk" href="https://modan.kr/mypage/applications?status=selected" target="_blank" rel="noopener">모단 신청내역 열기 ↗</a>
+      <a class="lnk" href="tel:01071137213">010-7113-7213</a>
+    </div>
+  </div>
+
+  <div class="act">
+    <div class="hd">
+      <div class="t">⚠️ marstaurant 우주과학 체험단<small>모두의체험단 · 온라인 기자단</small></div>
+      <span class="badge b-warn">확인 필요</span>
+    </div>
+    <p>11/28 <b>검수 완료</b>됐지만 <b>'유료광고 포함' 문구 자동인식 누락</b> 알림이 와 있어. 블로그 글에 해당 문구가 들어갔는지 보고, 빠졌으면 문구 보완해서 재검수 요청하면 돼.</p>
+    <div class="foot">
+      <a class="lnk" href="https://modan.kr/mypage/applications?status=selected" target="_blank" rel="noopener">모단 신청내역에서 글 열기 ↗</a>
+    </div>
+  </div>
+
+  <div class="act">
+    <div class="hd">
+      <div class="t">⏳ 체험뷰 점집 기자단 7건<small>체험뷰 · 12/10 마감 예정</small></div>
+      <span class="badge b-red">복구 대기</span>
+    </div>
+    <p>실수로 탈퇴해서 <b>복구 문의 답변 대기 중</b>이야. 답변 오면 7건 상태를 바로 확인하고 일정에 반영할게.</p>
+    <div class="foot"><span>마감 12/10(목) 예정 · 계정 복구 후 상세 확인</span></div>
+  </div>
+
+  <p class="backtop"><a href="#cal">↑ 달력으로 돌아가기</a></p>
+
+  <footer>
+    데이터 기준: 각 플랫폼 마이페이지 직접 확인(2026-12-01 14:15) · 12/6 예약 2건 반영(2026-12-01 18:35) · 국수사랑 7차 폐업 확인·취소 반영(2026-12-01) · 링크는 확인 시점 값이야.<br>
+    이 파일은 <b>자바스크립트 없이(No-JS)</b> 열어도 모든 내용이 그대로 보이도록 만든 정적 HTML이야. 오늘 표시와 D-day는 <b>12/1(화)</b> 기준으로 계산해 파일에 직접 적어 뒀으니, 날짜가 지나면 값이 달라져 — 필요하면 다시 갱신해서 보내줄게.<br>
+    저장 위치: <code>artifacts/체험단-일정-달력.html</code> (공개 배포본에서는 개인 블로그·개인 연락처를 뺐고, 매장 전화번호는 예약용으로 남겨 뒀어.)
+  </footer>
+
+  <!-- ======================= 날짜별 :target 모달 ======================= -->
+
+  <div class="modal" id="day-12-01">
+    <a class="mask" href="#cal" aria-hidden="true" tabindex="-1"></a>
+    <div class="mbox">
+      <a class="mx" href="#cal" aria-label="닫기">✕</a>
+      <div class="m-pills"><span class="p">12/1(화)</span><span class="p">1건</span></div>
+      <h2>12월 1일 화요일</h2>
+      <div class="msub">1건의 일정</div>
+      <div class="dl static"><i class="i-rec"></i><div class="txt"><div class="tt">오늘 · 신규 선정 2건 예약 시작</div><div class="ss">능곡닭발 · 머이머이 — 아래 버튼으로 바로 예약</div></div></div>
+      <div class="mlinks">
+        <a class="mlink" href="https://dinnerqueen.net/taste/1661881" target="_blank" rel="noopener">능곡닭발 캠페인 ↗</a>
+        <a class="mlink map" href="https://naver.me/GQSA5T8X" target="_blank" rel="noopener">능곡닭발 지도 ↗</a>
+        <a class="mlink" href="https://xn--939au0g4vj8sq.net/mypage" target="_blank" rel="noopener">머이머이 캠페인 ↗</a>
+        <a class="mlink map" href="https://naver.me/IGJPvidF" target="_blank" rel="noopener">머이머이 지도 ↗</a>
+      </div>
+      <p class="mfoot">초록 지도 버튼은 네이버지도, 나머지는 체험단 페이지(또는 플랫폼 마이페이지)로 바로 열려. 자세한 예약 조건은 전체 현황 카드에서 확인해.</p>
+    </div>
+  </div>
+
+  <div class="modal" id="day-12-03">
+    <a class="mask" href="#cal" aria-hidden="true" tabindex="-1"></a>
+    <div class="mbox">
+      <a class="mx" href="#cal" aria-label="닫기">✕</a>
+      <div class="m-pills"><span class="p">12/3(목)</span><span class="p">1건</span></div>
+      <h2>12월 3일 목요일</h2>
+      <div class="msub">1건의 일정</div>
+      <div class="dl static"><i class="i-gray"></i><div class="txt"><div class="tt">보안의 날 · 세미나</div><div class="ss">회사 일정 · 체험단 방문은 피하는 게 좋아</div></div></div>
+    </div>
+  </div>
+
+  <div class="modal" id="day-12-05">
+    <a class="mask" href="#cal" aria-hidden="true" tabindex="-1"></a>
+    <div class="mbox">
+      <a class="mx" href="#cal" aria-label="닫기">✕</a>
+      <div class="m-pills"><span class="p">12/5(토)</span><span class="p">1건</span></div>
+      <h2>12월 5일 토요일</h2>
+      <div class="msub">1건의 일정</div>
+      <a class="dl" href="#item-tire"><i class="i-ok"></i><div class="txt"><div class="tt">타이어뱅크 서일산점</div><div class="ss">리뷰노트 · 13:00 방문 (어머니 차량) · 리뷰 마감 12/11</div></div><span class="go">상세 ›</span></a>
+      <div class="mlinks"><a class="mlink" href="https://www.reviewnote.co.kr/campaigns/1543527" target="_blank" rel="noopener">리뷰노트 캠페인 ↗</a><a class="mlink map" href="https://map.naver.com/p/search/%ED%83%80%EC%9D%B4%EC%96%B4%EB%B1%85%ED%81%AC%20%EC%84%9C%EC%9D%BC%EC%82%B0%EC%A0%90" target="_blank" rel="noopener">네이버지도 ↗</a></div>
+    </div>
+  </div>
+
+  <div class="modal" id="day-12-06">
+    <a class="mask" href="#cal" aria-hidden="true" tabindex="-1"></a>
+    <div class="mbox">
+      <a class="mx" href="#cal" aria-label="닫기">✕</a>
+      <div class="m-pills"><span class="p">12/6(일)</span><span class="p">2건</span></div>
+      <h2>12월 6일 일요일</h2>
+      <div class="msub">2건의 일정 · 예약 확정 1건 · 신청 확인중 1건</div>
+      <a class="dl" href="#item-burger"><i class="i-ok"></i><div class="txt"><div class="tt">15:00 크레이지버거 밤리단길점</div><div class="ss">포포몬 · 예약 확정 (예약번호 1423238879, 2명) · 리뷰 마감 12/15</div></div><span class="go">상세 ›</span></a>
+      <div class="mlinks"><a class="mlink" href="https://popomon.com/next/campaign/351423" target="_blank" rel="noopener">포포몬 캠페인 ↗</a><a class="mlink map" href="https://naver.me/FvEiAUr5" target="_blank" rel="noopener">네이버지도 ↗</a></div>
+      <a class="dl" href="#item-kim"><i class="i-rec"></i><div class="txt"><div class="tt">17:30 김숙성 화정점</div><div class="ss">강남맛집 · 신청 완료·업체 확인중 (예약번호 1423240362, 2명) · 리뷰 마감 12/14</div></div><span class="go">상세 ›</span></a>
+      <div class="mlinks"><a class="mlink" href="https://xn--939au0g4vj8sq.net/mypage" target="_blank" rel="noopener">강남맛집 마이페이지 ↗</a><a class="mlink map" href="https://naver.me/IxsmpyhF" target="_blank" rel="noopener">네이버지도 ↗</a></div>
+    </div>
+  </div>
+
+  <div class="modal" id="day-12-07">
+    <a class="mask" href="#cal" aria-hidden="true" tabindex="-1"></a>
+    <div class="mbox">
+      <a class="mx" href="#cal" aria-label="닫기">✕</a>
+      <div class="m-pills"><span class="p">12/7(월)</span><span class="p">1건</span></div>
+      <h2>12월 7일 월요일</h2>
+      <div class="msub">1건의 일정</div>
+      <a class="dl" href="#item-monica1"><i class="i-deadline"></i><div class="txt"><div class="tt">모니카의머니레시피 굿노트 재무다이어리</div><div class="ss">포포몬 · 리뷰 마감 (D-6)</div></div><span class="go">상세 ›</span></a>
+      <div class="mlinks"><a class="mlink" href="https://popomon.com/next/campaign/350630" target="_blank" rel="noopener">포포몬 캠페인 ↗</a><span class="nolink">배송·온라인 — 지도 없음</span></div>
+    </div>
+  </div>
+
+  <div class="modal" id="day-12-08">
+    <a class="mask" href="#cal" aria-hidden="true" tabindex="-1"></a>
+    <div class="mbox">
+      <a class="mx" href="#cal" aria-label="닫기">✕</a>
+      <div class="m-pills"><span class="p">12/8(화)</span><span class="p">1건</span></div>
+      <h2>12월 8일 화요일</h2>
+      <div class="msub">1건의 일정</div>
+      <div class="dl static"><i class="i-gray"></i><div class="txt"><div class="tt">팀 회식</div><div class="ss">회사 일정 · 체험단 방문은 피하는 게 좋아</div></div></div>
+    </div>
+  </div>
+
+  <div class="modal" id="day-12-10">
+    <a class="mask" href="#cal" aria-hidden="true" tabindex="-1"></a>
+    <div class="mbox">
+      <a class="mx" href="#cal" aria-label="닫기">✕</a>
+      <div class="m-pills"><span class="p">12/10(목)</span><span class="p">1건</span></div>
+      <h2>12월 10일 목요일</h2>
+      <div class="msub">1건의 일정</div>
+      <a class="dl" href="#item-cheb"><i class="i-check"></i><div class="txt"><div class="tt">체험뷰 점집 기자단 7건</div><div class="ss">체험뷰 · 리뷰 마감 예정 (D-9)</div></div><span class="go">상세 ›</span></a>
+      <div class="mlinks"><span class="nolink">계정 복구 후 캠페인·지도 링크를 연결할게</span></div>
+    </div>
+  </div>
+
+  <div class="modal" id="day-12-11">
+    <a class="mask" href="#cal" aria-hidden="true" tabindex="-1"></a>
+    <div class="mbox">
+      <a class="mx" href="#cal" aria-label="닫기">✕</a>
+      <div class="m-pills"><span class="p">12/11(금)</span><span class="p">2건</span></div>
+      <h2>12월 11일 금요일</h2>
+      <div class="msub">2건의 일정</div>
+      <a class="dl" href="#item-tire"><i class="i-deadline"></i><div class="txt"><div class="tt">타이어뱅크 서일산점</div><div class="ss">리뷰노트 · 리뷰 마감 (D-10) · 12/5 방문</div></div><span class="go">상세 ›</span></a>
+      <div class="mlinks"><a class="mlink" href="https://www.reviewnote.co.kr/campaigns/1543527" target="_blank" rel="noopener">리뷰노트 캠페인 ↗</a><a class="mlink map" href="https://map.naver.com/p/search/%ED%83%80%EC%9D%B4%EC%96%B4%EB%B1%85%ED%81%AC%20%EC%84%9C%EC%9D%BC%EC%82%B0%EC%A0%90" target="_blank" rel="noopener">네이버지도 ↗</a></div>
+      <div class="dl static"><i class="i-gray"></i><div class="txt"><div class="tt">송년회</div><div class="ss">회사 일정 · 체험단 방문은 피하는 게 좋아</div></div></div>
+    </div>
+  </div>
+
+  <div class="modal" id="day-12-14">
+    <a class="mask" href="#cal" aria-hidden="true" tabindex="-1"></a>
+    <div class="mbox">
+      <a class="mx" href="#cal" aria-label="닫기">✕</a>
+      <div class="m-pills"><span class="p">12/14(월)</span><span class="p">1건</span></div>
+      <h2>12월 14일 월요일</h2>
+      <div class="msub">1건의 일정</div>
+      <a class="dl" href="#item-kim"><i class="i-deadline"></i><div class="txt"><div class="tt">김숙성 화정점</div><div class="ss">강남맛집 · 리뷰 마감 (D-13) · 12/6 17:30 방문</div></div><span class="go">상세 ›</span></a>
+      <div class="mlinks"><a class="mlink" href="https://xn--939au0g4vj8sq.net/mypage" target="_blank" rel="noopener">강남맛집 마이페이지 ↗</a><a class="mlink map" href="https://naver.me/IxsmpyhF" target="_blank" rel="noopener">네이버지도 ↗</a></div>
+    </div>
+  </div>
+
+  <div class="modal" id="day-12-15">
+    <a class="mask" href="#cal" aria-hidden="true" tabindex="-1"></a>
+    <div class="mbox">
+      <a class="mx" href="#cal" aria-label="닫기">✕</a>
+      <div class="m-pills"><span class="p">12/15(화)</span><span class="p">2건</span></div>
+      <h2>12월 15일 화요일</h2>
+      <div class="msub">2건의 일정</div>
+      <a class="dl" href="#item-burger"><i class="i-deadline"></i><div class="txt"><div class="tt">크레이지버거 밤가시마을 밤리단길점</div><div class="ss">포포몬 · 리뷰 마감 (D-14) · 12/6 15:00 방문</div></div><span class="go">상세 ›</span></a>
+      <div class="mlinks"><a class="mlink" href="https://popomon.com/next/campaign/351423" target="_blank" rel="noopener">포포몬 캠페인 ↗</a><a class="mlink map" href="https://naver.me/FvEiAUr5" target="_blank" rel="noopener">네이버지도 ↗</a></div>
+      <div class="dl static"><i class="i-gray"></i><div class="txt"><div class="tt">발표 · 팀 회식</div><div class="ss">회사 일정 · 체험단 방문은 피하는 게 좋아</div></div></div>
+    </div>
+  </div>
+
+  <div class="modal" id="day-12-16">
+    <a class="mask" href="#cal" aria-hidden="true" tabindex="-1"></a>
+    <div class="mbox">
+      <a class="mx" href="#cal" aria-label="닫기">✕</a>
+      <div class="m-pills"><span class="p">12/16(수)</span><span class="p">1건</span></div>
+      <h2>12월 16일 수요일</h2>
+      <div class="msub">1건의 일정</div>
+      <a class="dl" href="#item-dakbal"><i class="i-deadline"></i><div class="txt"><div class="tt">능곡닭발 D.B.B 행신본점 15차</div><div class="ss">디너의여왕 · 리뷰 마감 (D-15)</div></div><span class="go">상세 ›</span></a>
+      <div class="mlinks"><a class="mlink" href="https://dinnerqueen.net/taste/1661881" target="_blank" rel="noopener">디너의여왕 캠페인 ↗</a><a class="mlink map" href="https://naver.me/GQSA5T8X" target="_blank" rel="noopener">네이버지도 ↗</a></div>
+    </div>
+  </div>
+
+  <div class="modal" id="day-12-17">
+    <a class="mask" href="#cal" aria-hidden="true" tabindex="-1"></a>
+    <div class="mbox">
+      <a class="mx" href="#cal" aria-label="닫기">✕</a>
+      <div class="m-pills"><span class="p">12/17(목)</span><span class="p">1건</span></div>
+      <h2>12월 17일 목요일</h2>
+      <div class="msub">1건의 일정</div>
+      <a class="dl" href="#item-monica2"><i class="i-deadline"></i><div class="txt"><div class="tt">모니카의머니레시피 2030 월급스터디</div><div class="ss">포포몬 · 리뷰 마감 (D-16)</div></div><span class="go">상세 ›</span></a>
+      <div class="mlinks"><a class="mlink" href="https://popomon.com/next/campaign/352595" target="_blank" rel="noopener">포포몬 캠페인 ↗</a><span class="nolink">배송·온라인 — 지도 없음</span></div>
+    </div>
+  </div>
+
+  <div class="modal" id="day-12-20">
+    <a class="mask" href="#cal" aria-hidden="true" tabindex="-1"></a>
+    <div class="mbox">
+      <a class="mx" href="#cal" aria-label="닫기">✕</a>
+      <div class="m-pills"><span class="p">12/20(일)</span><span class="p">1건</span></div>
+      <h2>12월 20일 일요일</h2>
+      <div class="msub">1건의 일정</div>
+      <a class="dl" href="#item-myin"><i class="i-deadline"></i><div class="txt"><div class="tt">마이인 온라인 강점검사·정밀보고서</div><div class="ss">포포몬 · 리뷰 마감 (D-19)</div></div><span class="go">상세 ›</span></a>
+      <div class="mlinks"><a class="mlink" href="https://popomon.com/next/campaign/354307" target="_blank" rel="noopener">포포몬 캠페인 ↗</a><span class="nolink">배송·온라인 — 지도 없음</span></div>
+    </div>
+  </div>
+
+  <div class="modal" id="day-12-22">
+    <a class="mask" href="#cal" aria-hidden="true" tabindex="-1"></a>
+    <div class="mbox">
+      <a class="mx" href="#cal" aria-label="닫기">✕</a>
+      <div class="m-pills"><span class="p">12/22(화)</span><span class="p">1건</span></div>
+      <h2>12월 22일 화요일</h2>
+      <div class="msub">1건의 일정</div>
+      <a class="dl" href="#item-moui"><i class="i-deadline"></i><div class="txt"><div class="tt">머이머이 (덕은동)</div><div class="ss">강남맛집 · 리뷰 마감 (D-21)</div></div><span class="go">상세 ›</span></a>
+      <div class="mlinks"><a class="mlink" href="https://xn--939au0g4vj8sq.net/mypage" target="_blank" rel="noopener">강남맛집 마이페이지 ↗</a><a class="mlink map" href="https://naver.me/IGJPvidF" target="_blank" rel="noopener">네이버지도 ↗</a></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
