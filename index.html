@@ -387,7 +387,7 @@
         <input class="ftime" id="fTime" type="time" step="1800" value="19:00" aria-label="방문 시간">
         <div class="qchips" id="fTimeQuick"></div>
       </div>
-      <div class="wcap">이번 주 예약 가능한 날</div>
+      <div class="wcap" id="fWeekCap">이번 주 예약 가능한 날</div>
       <div class="weekstrip" id="fWeek" aria-label="이번 주 날짜별 예약 가능 건수"></div>
       <div class="res" id="fRes" aria-live="polite"></div>
       <noscript>
@@ -1665,6 +1665,8 @@
 
   function renderWeek(){
     var T = timeEl.value ? toMin(timeEl.value) : null, h = "";
+    var cap = document.getElementById("fWeekCap");
+    if (cap) cap.textContent = "이번 주 예약 가능한 날 · " + (T !== null ? hhmm(T) + " 기준" : "시간 무관");
     for (var i = 0; i < 7; i++){
       var d = addDays(TODAY, i), c = countBookable(d, T);
       h += '<button type="button" class="wchip' + (c ? "" : " zero") + (isoOf(d) === dateEl.value ? " on" : "") +
