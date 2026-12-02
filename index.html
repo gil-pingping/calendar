@@ -210,6 +210,103 @@
   .backtop a{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 14px;font-weight:650;box-shadow:var(--shadow)}
   .backtop a:hover{text-decoration:none;border-color:var(--accent)}
 
+  /* ===== 언제 갈까? 날짜·시간 필터 ===== */
+  .find{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 15px 15px;margin-top:14px;box-shadow:var(--shadow);scroll-margin-top:12px}
+  .find-hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .find-hd h2{font-size:16.5px;margin:0;letter-spacing:-.02em}
+  .find-hd .hint{font-size:11.5px;color:var(--sub)}
+  .foldbtn{margin-left:auto;font-family:inherit;font-size:11.5px;font-weight:650;border:1px solid var(--line);background:var(--row);color:var(--sub);border-radius:999px;padding:4px 11px;cursor:pointer;white-space:nowrap}
+  .foldbtn:hover{border-color:var(--accent);color:var(--accent)}
+  .find.collapsed .find-body{display:none}
+  .frow{display:flex;align-items:center;gap:7px;margin-top:10px;flex-wrap:wrap}
+  .flab{flex:0 0 30px;font-size:11.8px;font-weight:800;color:var(--sub);letter-spacing:.02em}
+  .fdate,.ftime{font-family:inherit;font-size:16px;font-weight:650;color:var(--ink);background:var(--row);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-height:42px;-webkit-appearance:none;appearance:none}
+  .fdate{flex:0 1 150px;min-width:130px}
+  .ftime{flex:0 0 112px}
+  .fdate:focus,.ftime:focus{outline:2px solid var(--accent);outline-offset:1px}
+  @media (prefers-color-scheme:dark){ .fdate,.ftime{color-scheme:dark} }
+  .qchips{display:flex;gap:5px;flex-wrap:wrap;flex:1 1 130px;min-width:0}
+  .qchip{font-family:inherit;font-size:11.8px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;padding:6px 10px;min-height:34px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:3px;line-height:1.15}
+  .qchip b{font-weight:800;color:var(--ink)}
+  .qchip:hover{border-color:var(--accent);color:var(--accent)}
+  .qchip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .qchip.on b{color:#fff}
+  .weekstrip{display:flex;gap:5px;overflow-x:auto;padding:1px 0 4px;margin-top:5px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .weekstrip::-webkit-scrollbar{display:none}
+  .wcap{font-size:10.8px;color:var(--sub);font-weight:650;margin-top:10px}
+  .wchip{font-family:inherit;flex:0 0 auto;background:var(--row);border:1px solid var(--line);border-radius:10px;padding:4px 9px;cursor:pointer;color:var(--sub);line-height:1.25;text-align:center}
+  .wchip span{display:block;font-size:10.8px;font-weight:700}
+  .wchip b{display:block;font-size:12.5px;font-weight:800;color:var(--accent)}
+  .wchip.zero b{color:var(--sub);font-weight:650}
+  .wchip.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  .res{margin-top:12px}
+  .res-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;background:var(--accent-soft);border-radius:11px;padding:9px 12px}
+  .res-top .whenline{font-size:14px;font-weight:800;letter-spacing:-.01em}
+  .res-top .cnt{font-size:11.8px;color:var(--sub)}
+  .res-top .cnt b{color:var(--accent);font-weight:800}
+  .grp{margin-top:12px}
+  .grp>h3{font-size:12.3px;margin:0 0 7px;color:var(--sub);font-weight:800;display:flex;align-items:center;gap:6px}
+  .grp>h3 .n2{color:var(--sub);font-weight:650}
+  .fc{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:12px;padding:10px 12px 11px;margin-bottom:8px;box-shadow:var(--shadow)}
+  .fc.g-late{border-left-color:var(--warn)}
+  .fc.g-res{border-left-color:var(--gray)}
+  .fc.g-unk{border-left-color:var(--warn);border-style:dashed}
+  .fc-hd{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+  .fc-name{flex:1 1 auto;min-width:0;font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35}
+  .fc-name a{color:inherit}
+  .fc-name a:hover{color:var(--accent);text-decoration:none}
+  .fc-bdg{font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 9px;white-space:nowrap;margin-left:auto}
+  .fc-line{display:flex;gap:6px;font-size:12.3px;line-height:1.5;margin-top:5px}
+  .fc-line i{flex:0 0 15px;font-style:normal;text-align:center;font-size:11.5px}
+  .fc-line b{font-weight:800}
+  .fc-line.ok{color:var(--ok)}
+  .fc-line.warn{color:var(--warn)}
+  .fc-line.late{color:var(--red)}
+  .fc-act{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+  .fc-act .lnk{font-size:11.5px}
+  .fold{margin-top:9px;border:1px dashed var(--line);border-radius:10px;background:var(--row)}
+  .fold summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:12.2px;font-weight:750;color:var(--sub);padding:8px 11px}
+  .fold summary::-webkit-details-marker{display:none}
+  .fold summary::before{content:"▸";font-size:10px;transition:transform .15s}
+  .fold[open] summary::before{transform:rotate(90deg)}
+  .fold[open] summary{border-bottom:1px dashed var(--line)}
+  .fold ul{margin:0;padding:8px 11px 10px 26px;font-size:12.2px;line-height:1.55}
+  .fold li{margin:3px 0}
+  .fold li b{font-weight:750}
+  .fold li .why{color:var(--sub)}
+  .fempty{font-size:12.8px;color:var(--sub);margin:10px 0 0;line-height:1.65}
+  .fempty b{color:var(--ink)}
+  .sug{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+  .sug>span{font-size:11.5px;color:var(--sub);font-weight:700}
+  .nstbl{width:100%;border-collapse:collapse;font-size:10.8px;margin-top:9px}
+  .nstbl th,.nstbl td{border:1px solid var(--line);padding:3px 2px;text-align:center;line-height:1.35}
+  .nstbl th{background:var(--row);font-weight:750;color:var(--sub)}
+  .nstbl td:first-child,.nstbl th:first-child{text-align:left;padding-left:5px;white-space:nowrap;font-weight:700}
+  .nstbl td.no{color:var(--red);font-weight:700}
+  .nstbl td.unk{color:var(--warn);font-weight:700}
+  .nsbox{margin-top:10px;padding:9px 11px;background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;font-size:12px;color:var(--warn);line-height:1.6}
+  .nsscroll{overflow-x:auto}
+  @media (max-width:700px){
+    .find{padding:12px 11px;border-radius:14px}
+    .find-hd h2{font-size:15px}
+    .find-hd .hint{font-size:11px;flex:1 1 100%}
+    .frow{gap:6px;margin-top:8px}
+    .flab{flex:0 0 26px;font-size:11px}
+    .fdate{flex:1 1 130px;min-width:0}
+    .ftime{flex:0 0 104px}
+    .qchips{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .qchips::-webkit-scrollbar{display:none}
+    .qchip{padding:6px 9px;font-size:11.5px}
+    .res-top{padding:8px 10px}
+    .res-top .whenline{font-size:13px}
+    .fc{padding:9px 10px 10px}
+    .fc-name{font-size:14px}
+    .fc-line{font-size:12px}
+    .grp>h3{font-size:12px}
+    .fold summary{font-size:11.8px;padding:7px 10px}
+    .fold ul{font-size:11.8px}
+  }
+
   /* 모바일 */
   @media (max-width:700px){
     .wrap{padding:16px 8px 46px}
@@ -263,14 +360,57 @@
   <header>
     <div class="kicker">체험단 통합 관리 · 6개 플랫폼 · 13건</div>
     <h1>📅 12월 체험단 일정 달력</h1>
-    <div class="stamp">데이터 기준 <b>2026-12-02 11:20</b> · 오늘 <b>12/2(수)</b> · D-day는 <b>12/2(수)</b> 기준으로 계산해 파일에 적어 뒀어.</div>
+    <div class="stamp">데이터 기준 <b>2026-12-02 11:20</b> · 오늘 <b>12/2(수)</b> · D-day는 <b>12/2(수)</b> 기준으로 계산해 파일에 적어 뒀어. · <b>12/2 날짜·시간 필터 추가</b></div>
     <div class="jumps">
+      <a href="#find">🔎 날짜·시간으로 찾기</a>
       <a href="#cal">🗓 달력</a>
       <a href="#route">🚗 동선 메모</a>
       <a href="#list">📋 전체 현황 13건</a>
       <a href="#acts">🚨 당장 조치</a>
     </div>
   </header>
+
+  <!-- ======================= 언제 갈까? 날짜·시간 필터 ======================= -->
+  <section class="find" id="find" aria-labelledby="find-ttl">
+    <div class="find-hd">
+      <h2 id="find-ttl">🔎 언제 갈까?</h2>
+      <span class="hint">날짜·시간을 고르면 그때 갈 수 있는 곳만 골라줄게</span>
+      <button class="foldbtn" id="findFold" type="button" aria-expanded="true" aria-controls="findBody">접기</button>
+    </div>
+    <div class="find-body" id="findBody">
+      <div class="frow">
+        <span class="flab">날짜</span>
+        <input class="fdate" id="fDate" type="date" min="2026-12-01" max="2026-12-31" value="2026-12-02" aria-label="방문 날짜">
+        <div class="qchips" id="fDateQuick"></div>
+      </div>
+      <div class="frow">
+        <span class="flab">시간</span>
+        <input class="ftime" id="fTime" type="time" step="1800" value="19:00" aria-label="방문 시간">
+        <div class="qchips" id="fTimeQuick"></div>
+      </div>
+      <div class="wcap">이번 주 예약 가능한 날</div>
+      <div class="weekstrip" id="fWeek" aria-label="이번 주 날짜별 예약 가능 건수"></div>
+      <div class="res" id="fRes" aria-live="polite"></div>
+      <noscript>
+        <div class="nsbox">지금 화면은 <b>자바스크립트가 막힌 뷰어</b>(아이폰 파일 미리보기 등)야. 그래서 위 날짜·시간 선택이 동작하지 않아. 아래 요일별 표로 보거나, 사파리에서 <b>https://gil-pingping.github.io/calendar/</b> 를 열면 필터가 그대로 돌아가.</div>
+        <div class="nsscroll">
+          <table class="nstbl">
+            <thead><tr><th>체험단</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th><th>일</th></tr></thead>
+            <tbody>
+              <tr><td>타이어뱅크</td><td>09–18</td><td>09–18</td><td>09–18</td><td>09–18</td><td>09–18</td><td>09–18</td><td class="no">불가</td></tr>
+              <tr><td>김숙성</td><td>18전·21후</td><td>18전·21후</td><td>18전·21후</td><td>18전·21후</td><td>18전·21후</td><td>18전·21후</td><td>18전·21후</td></tr>
+              <tr><td>크레이지버거</td><td>14–19</td><td>14–19</td><td>14–19</td><td>14–19</td><td>14–19</td><td>14–19</td><td>14–19</td></tr>
+              <tr><td>능곡닭발</td><td>18–24</td><td>18–24</td><td>18–24</td><td>18–24</td><td>18–24</td><td>18–24</td><td>18–24</td></tr>
+              <tr><td>한슐랭</td><td>17–24</td><td>17–24</td><td>17–24</td><td>17–24</td><td class="no">불가</td><td class="no">불가</td><td>17–24</td></tr>
+              <tr><td>머이머이</td><td>18–23:30</td><td>18–23:30</td><td>18–23:30</td><td>18–23:30</td><td>18–23:30</td><td>18–23:30</td><td class="unk">확인</td></tr>
+              <tr><td>육원당</td><td class="no">불가</td><td>17–21</td><td>17–21</td><td>17–21</td><td class="no">불가</td><td class="no">불가</td><td class="no">불가</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="wcap">18전·21후 = 18:00 이전 또는 21:00 이후 예약 · 공휴일(12/25)은 육원당 불가 · 세 곳은 이미 예약 확정(타이어뱅크 12/5 13:00, 크레이지버거 12/6 15:00, 김숙성 12/6 17:30)</p>
+      </noscript>
+    </div>
+  </section>
 
   <div class="chips">
     <div class="chip"><b>13</b><span>전체 진행중·대기</span></div>
@@ -947,7 +1087,7 @@
 
   <footer>
     데이터 기준: 디너의여왕·강남맛집 마이페이지 직접 확인(2026-12-02 11:20) · 한슐랭·육원당 신규 선정 반영 · 김숙성 12/6 17:30 네이버 예약 '확정' 확인(2026-12-02) · 국수사랑은 업체 폐업으로 취소되어 제외 · 링크는 확인 시점 값이야.<br>
-    이 파일은 <b>자바스크립트 없이(No-JS)</b> 열어도 모든 내용이 그대로 보이도록 만든 정적 HTML이야. 오늘 표시와 D-day는 <b>12/2(수)</b> 기준으로 계산해 파일에 직접 적어 뒀으니, 날짜가 지나면 값이 달라져 — 필요하면 다시 갱신해서 보내줄게.<br>
+    이 파일은 달력·전체 현황·상세 모달을 <b>자바스크립트 없이(No-JS)</b> 열어도 그대로 보이는 정적 HTML이야. 다만 맨 위 <b>“언제 갈까? 날짜·시간으로 찾기”</b>만은 자바스크립트로 돌아가서, 파일 미리보기처럼 JS가 막힌 화면에서는 그 자리에 있는 <b>요일별 가능 시간 표</b>를 보면 돼. 사파리에서 <b>https://gil-pingping.github.io/calendar/</b> 를 열면 필터가 정상 동작해. 오늘 표시와 D-day는 <b>12/2(수)</b> 기준으로 계산해 파일에 직접 적어 뒀으니, 날짜가 지나면 값이 달라져 — 필요하면 다시 갱신해서 보내줄게.<br>
     저장 위치: <code>artifacts/체험단-일정-달력.html</code> (공개 배포본에서는 개인 블로그·개인 연락처를 뺐고, 매장 전화번호는 예약용으로 남겨 뒀어.)
   </footer>
 
@@ -1140,6 +1280,536 @@
     </div>
   </div>
 
+  <!-- ======================= 체험단별 상세 모달 (필터 결과에서 열림) ======================= -->
+
+  <div class="modal" id="m-tire">
+    <a class="mask" href="#find" aria-hidden="true" tabindex="-1"></a>
+    <div class="mbox">
+      <a class="mx" href="#find" aria-label="닫기">✕</a>
+      <div class="m-pills"><span class="p">리뷰노트</span><span class="p">방문형</span><span class="p">바로 방문</span><span class="p">예약 확정</span></div>
+      <h2>타이어뱅크 서일산점</h2>
+      <div class="msub">휠밸런스·공기압·펑크수리·위치교환 중 택1 · 리뷰 마감 12/11(금)</div>
+      <dl class="kv">
+        <dt>방문 확정</dt><dd><b>12/5(토) 13:00</b> · 어머니 차량</dd>
+        <dt>체험 가능</dt><dd>월~토 <b>09:00~18:00</b> · 일요일 불가</dd>
+        <dt>예약</dt><dd>예약제 아님 — 영업시간 안에 방문하면 돼</dd>
+        <dt>문의</dt><dd><a class="tel" href="tel:01062465818">010-6246-5818</a></dd>
+        <dt>주소</dt><dd>경기 고양시 일산서구 덕이로 282-2</dd>
+      </dl>
+      <div class="lnks">
+        <a class="lnk" href="https://www.reviewnote.co.kr/campaigns/1543527" target="_blank" rel="noopener">리뷰노트 캠페인 ↗</a>
+        <a class="lnk" href="https://map.naver.com/p/search/%ED%83%80%EC%9D%B4%EC%96%B4%EB%B1%85%ED%81%AC%20%EC%84%9C%EC%9D%BC%EC%82%B0%EC%A0%90" target="_blank" rel="noopener">네이버지도 ↗</a>
+      </div>
+      <p class="mfoot">미션·상세는 <a href="#item-tire">전체 현황 카드</a>에서 볼 수 있어.</p>
+    </div>
+  </div>
+
+  <div class="modal" id="m-kim">
+    <a class="mask" href="#find" aria-hidden="true" tabindex="-1"></a>
+    <div class="mbox">
+      <a class="mx" href="#find" aria-label="닫기">✕</a>
+      <div class="m-pills"><span class="p">강남맛집</span><span class="p">방문형</span><span class="p">네이버 예약</span><span class="p">예약 확정</span></div>
+      <h2>김숙성 화정점</h2>
+      <div class="msub">4만원 체험권(2명) · 리뷰 마감 12/14(월)</div>
+      <dl class="kv">
+        <dt>방문 확정</dt><dd><b>12/6(일) 17:30</b> · 2명 · 예약번호 1423240362</dd>
+        <dt>체험 가능</dt><dd>연중무휴 · <b>18:00 이전 또는 21:00 이후</b> 네이버 예약</dd>
+        <dt>예약</dt><dd>네이버 예약(2~3일 전) · 당일 예약 불가</dd>
+        <dt>지도</dt><dd>경기 고양시 덕양구 화정동 977</dd>
+      </dl>
+      <div class="lnks">
+        <a class="lnk" href="https://xn--939au0g4vj8sq.net/mypage" target="_blank" rel="noopener">강남맛집 마이페이지 ↗</a>
+        <a class="lnk" href="https://naver.me/IxsmpyhF" target="_blank" rel="noopener">네이버지도 ↗</a>
+      </div>
+      <p class="mfoot">미션·상세는 <a href="#item-kim">전체 현황 카드</a>에서 볼 수 있어.</p>
+    </div>
+  </div>
+
+  <div class="modal" id="m-burger">
+    <a class="mask" href="#find" aria-hidden="true" tabindex="-1"></a>
+    <div class="mbox">
+      <a class="mx" href="#find" aria-label="닫기">✕</a>
+      <div class="m-pills"><span class="p">포포몬</span><span class="p">방문형</span><span class="p">네이버 예약</span><span class="p">예약 확정</span></div>
+      <h2>크레이지버거 밤리단길점</h2>
+      <div class="msub">3만원 식사권(2명) · 리뷰 마감 12/15(화)</div>
+      <dl class="kv">
+        <dt>방문 확정</dt><dd><b>12/6(일) 15:00</b> · 2명 · 예약번호 1423238879</dd>
+        <dt>체험 가능</dt><dd>월~일 <b>14:00~19:00</b></dd>
+        <dt>예약</dt><dd>네이버 플레이스 사전 예약 필수 · 메모란에 '포포몬/성함/닉네임' · 당일 예약·포장 불가</dd>
+      </dl>
+      <div class="lnks">
+        <a class="lnk" href="https://popomon.com/next/campaign/351423" target="_blank" rel="noopener">포포몬 캠페인 ↗</a>
+        <a class="lnk" href="https://naver.me/FvEiAUr5" target="_blank" rel="noopener">네이버지도 ↗</a>
+      </div>
+      <p class="mfoot">미션·상세는 <a href="#item-burger">전체 현황 카드</a>에서 볼 수 있어.</p>
+    </div>
+  </div>
+
+  <div class="modal" id="m-dakbal">
+    <a class="mask" href="#find" aria-hidden="true" tabindex="-1"></a>
+    <div class="mbox">
+      <a class="mx" href="#find" aria-label="닫기">✕</a>
+      <div class="m-pills"><span class="p">디너의여왕</span><span class="p">방문형</span><span class="p">전화 예약</span></div>
+      <h2>능곡닭발 D.B.B 행신본점 15차</h2>
+      <div class="msub">3만5천원 식사권(2인) · 리뷰 마감 12/16(수)</div>
+      <dl class="kv">
+        <dt>체험 가능</dt><dd><b>18:00~24:00</b> · 연중무휴 (초대권 사용기간 12/02~12/16)</dd>
+        <dt>예약</dt><dd><b>2~3일 전 전화 예약 필수</b> · <a class="tel" href="tel:01091760770">010-9176-0770</a><br>전화할 때 "디너의여왕 당첨자"라고 밝힐 것</dd>
+        <dt>제공</dt><dd>3만5천원 식사권 (2인 기준)</dd>
+        <dt>미션</dt><dd>네이버 클립 20초 이상(모바일 앱 등록 필수) · 플레이스 장소 버튼 · #협찬 맨 앞</dd>
+      </dl>
+      <div class="lnks">
+        <a class="lnk" href="https://dinnerqueen.net/taste/1661881" target="_blank" rel="noopener">디너의여왕 캠페인 ↗</a>
+        <a class="lnk" href="https://naver.me/GQSA5T8X" target="_blank" rel="noopener">네이버지도 ↗</a>
+      </div>
+      <p class="mfoot">전체 현황 카드: <a href="#item-dakbal">능곡닭발</a></p>
+    </div>
+  </div>
+
+  <div class="modal" id="m-hansul">
+    <a class="mask" href="#find" aria-hidden="true" tabindex="-1"></a>
+    <div class="mbox">
+      <a class="mx" href="#find" aria-label="닫기">✕</a>
+      <div class="m-pills"><span class="p">디너의여왕</span><span class="p">방문형</span><span class="p">전화 예약</span></div>
+      <h2>한슐랭 화정본점 12차</h2>
+      <div class="msub">3만원 식사권(메인1+사이드2, 2인 1팀) · 리뷰 마감 12/17(목)</div>
+      <dl class="kv">
+        <dt>체험 가능</dt><dd><b>일~목 17:00~24:00</b> · <b>금·토 불가</b></dd>
+        <dt>예약</dt><dd><b>2~3일 전 전화 예약 필수 · 당일 불가</b> · <a class="tel" href="tel:01095414999">010-9541-4999</a> (문의 17:00~02:00)<br>전화할 때 "디너의여왕 당첨자"라고 밝힐 것</dd>
+        <dt>주소</dt><dd>경기 고양시 덕양구 화정동 980</dd>
+        <dt>미션</dt><dd>네이버 클립 20초 이상(블로그 모바일 앱 등록) · 플레이스 장소 버튼 · #협찬 맨 앞 · 직접 찍은 사진만</dd>
+      </dl>
+      <div class="lnks">
+        <a class="lnk" href="https://dinnerqueen.net/taste/1667279" target="_blank" rel="noopener">디너의여왕 캠페인 ↗</a>
+        <a class="lnk" href="https://naver.me/5eUcwRUX" target="_blank" rel="noopener">네이버지도 ↗</a>
+      </div>
+      <p class="mfoot">전체 현황 카드: <a href="#item-hansul">한슐랭</a></p>
+    </div>
+  </div>
+
+  <div class="modal" id="m-moui">
+    <a class="mask" href="#find" aria-hidden="true" tabindex="-1"></a>
+    <div class="mbox">
+      <a class="mx" href="#find" aria-label="닫기">✕</a>
+      <div class="m-pills"><span class="p">강남맛집</span><span class="p">방문형</span><span class="p">전화 예약</span></div>
+      <h2>머이머이 (덕은동)</h2>
+      <div class="msub">5만원 체험권 · 리뷰 마감 12/22(화)</div>
+      <dl class="kv">
+        <dt>체험 가능</dt><dd><b>월~토 18:00~23:30</b> · 일요일 영업 여부는 확인 필요</dd>
+        <dt>예약</dt><dd><b>2~3일 전 전화 예약 필수 · 당일 예약 불가</b> · <a class="tel" href="tel:01075729809">010-7572-9809</a></dd>
+        <dt>제공</dt><dd>칵테일 1 + 안주 1 + 빠라라샷 2잔 (5만원 상당)</dd>
+        <dt>미션</dt><dd>블로그 후기 — 자세한 조건은 전체 현황 카드에서</dd>
+      </dl>
+      <div class="lnks">
+        <a class="lnk" href="https://xn--939au0g4vj8sq.net/mypage" target="_blank" rel="noopener">강남맛집 마이페이지 ↗</a>
+        <a class="lnk" href="https://naver.me/IGJPvidF" target="_blank" rel="noopener">네이버지도 ↗</a>
+      </div>
+      <p class="mfoot">전체 현황 카드: <a href="#item-moui">머이머이</a></p>
+    </div>
+  </div>
+
+  <div class="modal" id="m-yukwon">
+    <a class="mask" href="#find" aria-hidden="true" tabindex="-1"></a>
+    <div class="mbox">
+      <a class="mx" href="#find" aria-label="닫기">✕</a>
+      <div class="m-pills"><span class="p">강남맛집</span><span class="p">방문형</span><span class="p">전화 예약</span></div>
+      <h2>육원당 (성사동)</h2>
+      <div class="msub">4만원 체험권(2인) · 리뷰 마감 12/23(수)</div>
+      <dl class="kv">
+        <dt>체험 가능</dt><dd><b>화~목 17:00~21:00</b> · <b>금·토·일·공휴일 불가</b></dd>
+        <dt>예약</dt><dd><b>2~3일 전 전화 예약 필수 · 당일 불가</b> · <a class="tel" href="tel:01053108663">010-5310-8663</a></dd>
+        <dt>주소</dt><dd>경기 고양시 덕양구 호국로 859 (성사동) 가동 110호</dd>
+        <dt>미션</dt><dd>블로그 1,000자 이상 · 사진 15장(동영상 포함) · 네이버지도 위치 링크 · 키워드 3회 · 스폰서 배너</dd>
+      </dl>
+      <div class="lnks">
+        <a class="lnk" href="https://xn--939au0g4vj8sq.net/cp/?id=2369328" target="_blank" rel="noopener">강남맛집 캠페인 ↗</a>
+        <a class="lnk" href="https://map.naver.com/p/search/%EC%9C%A1%EC%9B%90%EB%8B%B9%20%EA%B3%A0%EC%96%91%20%EC%84%B1%EC%82%AC%EB%8F%99" target="_blank" rel="noopener">네이버지도 ↗</a>
+      </div>
+      <p class="mfoot">전체 현황 카드: <a href="#item-yukwon">육원당</a></p>
+    </div>
+  </div>
+
 </div>
+<script>
+/* ===== 날짜·시간 필터 (2026년 12월 체험단 13건 기준) ===== */
+(function(){
+  "use strict";
+  var WEEK = ["일","월","화","수","목","금","토"];
+  var HOLIDAY = { "2026-12-25": "크리스마스" };
+  var MIN = "2026-12-01", MAX = "2026-12-31", REF = "2026-12-02";
+
+  var ITEMS = [
+    { id:"tire", m:"m-tire", name:"타이어뱅크 서일산점", platform:"리뷰노트", visit:true,
+      benefit:"휠밸런스·공기압·펑크수리·위치교환 중 택1 (어머니 차량)",
+      deadline:"2026-12-11", days:[1,2,3,4,5,6], dayLabel:"월~토",
+      ranges:[[540,1080]], timeLabel:"09:00~18:00",
+      advance:0, bookType:"바로 방문", book:"예약제 아님 — 영업시간 안에 가면 돼",
+      reserved:{ date:"2026-12-05", time:"13:00", label:"12/5(토) 13:00" },
+      tel:"01062465818", telLabel:"010-6246-5818",
+      campaign:"https://www.reviewnote.co.kr/campaigns/1543527",
+      map:"https://map.naver.com/p/search/%ED%83%80%EC%9D%B4%EC%96%B4%EB%B1%85%ED%81%AC%20%EC%84%9C%EC%9D%BC%EC%82%B0%EC%A0%90" },
+
+    { id:"kim", m:"m-kim", name:"김숙성 화정점", platform:"강남맛집", visit:true,
+      benefit:"4만원 체험권 (2명)",
+      deadline:"2026-12-14", days:[0,1,2,3,4,5,6], dayLabel:"연중무휴",
+      ranges:[[0,1080],[1260,1440]], timeLabel:"18:00 이전 또는 21:00 이후",
+      advance:2, noSameDay:true, bookType:"네이버 예약", book:"네이버 예약(18시 이전·21시 이후 슬롯) · 2~3일 전",
+      reserved:{ date:"2026-12-06", time:"17:30", label:"12/6(일) 17:30" },
+      tel:"", telLabel:"",
+      campaign:"https://xn--939au0g4vj8sq.net/mypage",
+      map:"https://naver.me/IxsmpyhF" },
+
+    { id:"burger", m:"m-burger", name:"크레이지버거 밤리단길점", platform:"포포몬", visit:true,
+      benefit:"3만원 식사권 (2명)",
+      deadline:"2026-12-15", days:[0,1,2,3,4,5,6], dayLabel:"월~일",
+      ranges:[[840,1140]], timeLabel:"14:00~19:00",
+      advance:1, noSameDay:true, bookType:"네이버 예약", book:"네이버 플레이스 사전 예약 필수 · 당일 예약·포장 불가",
+      reserved:{ date:"2026-12-06", time:"15:00", label:"12/6(일) 15:00" },
+      tel:"", telLabel:"",
+      campaign:"https://popomon.com/next/campaign/351423",
+      map:"https://naver.me/FvEiAUr5" },
+
+    { id:"dakbal", m:"m-dakbal", name:"능곡닭발 D.B.B 행신본점", platform:"디너의여왕", visit:true,
+      benefit:"3만5천원 식사권 (2인 기준)",
+      deadline:"2026-12-16", days:[0,1,2,3,4,5,6], dayLabel:"연중무휴",
+      ranges:[[1080,1440]], timeLabel:"18:00~24:00",
+      advance:2, noSameDay:true, bookType:"전화 예약", book:"2~3일 전 전화 예약 필수 · \"디너의여왕 당첨자\"라고 밝히기",
+      reserved:null,
+      tel:"01091760770", telLabel:"010-9176-0770",
+      campaign:"https://dinnerqueen.net/taste/1661881",
+      map:"https://naver.me/GQSA5T8X" },
+
+    { id:"hansul", m:"m-hansul", name:"한슐랭 화정본점", platform:"디너의여왕", visit:true,
+      benefit:"3만원 식사권 (메인1+사이드2, 2인 1팀)",
+      deadline:"2026-12-17", days:[0,1,2,3,4], dayLabel:"일~목",
+      ranges:[[1020,1440]], timeLabel:"17:00~24:00",
+      advance:2, noSameDay:true, bookType:"전화 예약", book:"2~3일 전 전화 예약 필수 · 당일 불가 · \"디너의여왕 당첨자\"",
+      reserved:null,
+      tel:"01095414999", telLabel:"010-9541-4999",
+      campaign:"https://dinnerqueen.net/taste/1667279",
+      map:"https://naver.me/5eUcwRUX" },
+
+    { id:"moui", m:"m-moui", name:"머이머이 (덕은동)", platform:"강남맛집", visit:true,
+      benefit:"5만원 체험권 (칵테일 1 + 안주 1 + 빠라라샷 2잔)",
+      deadline:"2026-12-22", days:[1,2,3,4,5,6], unknownDays:[0], dayLabel:"월~토 (일요일 미확인)",
+      ranges:[[1080,1410]], timeLabel:"18:00~23:30",
+      advance:2, noSameDay:true, bookType:"전화 예약", book:"전화 예약 · 2~3일 전 필수 · 당일 예약 불가",
+      reserved:null,
+      tel:"01075729809", telLabel:"010-7572-9809",
+      campaign:"https://xn--939au0g4vj8sq.net/mypage",
+      map:"https://naver.me/IGJPvidF" },
+
+    { id:"yukwon", m:"m-yukwon", name:"육원당 (성사동)", platform:"강남맛집", visit:true,
+      benefit:"4만원 체험권 (2인 기준)",
+      deadline:"2026-12-23", days:[2,3,4], dayLabel:"화~목",
+      ranges:[[1020,1260]], timeLabel:"17:00~21:00",
+      advance:2, noSameDay:true, bookType:"전화 예약", book:"2~3일 전 전화 예약 필수 · 당일 불가",
+      reserved:null,
+      tel:"01053108663", telLabel:"010-5310-8663",
+      campaign:"https://xn--939au0g4vj8sq.net/cp/?id=2369328",
+      map:"https://map.naver.com/p/search/%EC%9C%A1%EC%9B%90%EB%8B%B9%20%EA%B3%A0%EC%96%91%20%EC%84%B1%EC%82%AC%EB%8F%99" }
+  ];
+
+  var NONVISIT = [
+    { name:"모니카의머니레시피 재무다이어리", platform:"포포몬", deadline:"2026-12-07", note:"배송 완료 — 리뷰 링크 제출만" },
+    { name:"점집 기자단 7건", platform:"체험뷰", deadline:"2026-12-10", note:"계정 복구 후 확정" },
+    { name:"모니카의머니레시피 월급스터디", platform:"포포몬", deadline:"2026-12-17", note:"배송 전" },
+    { name:"마이인 강점검사·정밀보고서", platform:"포포몬", deadline:"2026-12-20", note:"배송 전" },
+    { name:"marstaurant 우주과학", platform:"모두의체험단", deadline:null, note:"검수 완료 — 문구 확인" }
+  ];
+
+  function pad(n){ return n < 10 ? "0" + n : "" + n; }
+  function isoOf(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
+  function parseISO(s){ var p = String(s).split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+  function dayStart(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function addDays(d,n){ var x = dayStart(d); x.setDate(x.getDate()+n); return x; }
+  function diffDays(a,b){ return Math.round((dayStart(b) - dayStart(a)) / 86400000); }
+  function mdOf(d){ return (d.getMonth()+1) + "/" + d.getDate(); }
+  function mdwOf(d){ return mdOf(d) + "(" + WEEK[d.getDay()] + ")"; }
+  function toMin(t){ var p = String(t).split(":"); return (+p[0])*60 + (+(p[1]||0)); }
+  function hhmm(m){ m = Math.round(m); return pad(Math.floor(m/60) % 24) + ":" + pad(m % 60); }
+  function ddayText(iso){ var n = diffDays(TODAY, parseISO(iso)); return n === 0 ? "오늘 마감" : (n > 0 ? "D-" + n : "D+" + (-n)); }
+
+  var now = new Date();
+  var TODAY = dayStart(now);
+  if (isoOf(TODAY) < MIN || isoOf(TODAY) > MAX) TODAY = parseISO(REF);
+
+  var dateEl = document.getElementById("fDate");
+  var timeEl = document.getElementById("fTime");
+  var dateQ  = document.getElementById("fDateQuick");
+  var timeQ  = document.getElementById("fTimeQuick");
+  var weekEl = document.getElementById("fWeek");
+  var resEl  = document.getElementById("fRes");
+  if (!dateEl || !resEl) return;
+
+  function inRange(it, m){
+    for (var i = 0; i < it.ranges.length; i++){
+      if (m >= it.ranges[i][0] && m <= it.ranges[i][1]) return true;
+    }
+    return false;
+  }
+
+  function advice(it, D){
+    if (it.advance === 0) return { level:"ok", text:"예약 없이 방문 가능" };
+    var n = diffDays(TODAY, D);
+    if (n <= 0) return { level:"late", text:"오늘은 예약 불가 — " + it.advance + "~3일 전 예약이 필수야" };
+    if (n < it.advance) return { level:"late", text:"하루 전이라 늦었어 — 전화로 사정 말하고 물어보기" };
+    if (n === it.advance) return { level:"warn", text:"오늘 전화하면 딱 맞아 (" + n + "일 전)" };
+    return { level:"ok", text:"지금 예약하면 여유 있어 (" + n + "일 전)" };
+  }
+
+  function bookable(it, D, T){
+    var ds = isoOf(D), day = D.getDay();
+    if (ds < MIN || ds > MAX) return false;
+    if (HOLIDAY[ds]) return false;
+    if (it.reserved) return false;
+    if (parseISO(it.deadline) < D) return false;
+    if ((it.unknownDays || []).indexOf(day) >= 0) return false;
+    if (it.days.indexOf(day) < 0) return false;
+    if (T !== null && !inRange(it, T)) return false;
+    if (diffDays(TODAY, D) < it.advance) return false;
+    return true;
+  }
+
+  function countBookable(D, T){
+    var c = 0;
+    for (var i = 0; i < ITEMS.length; i++) if (bookable(ITEMS[i], D, T)) c++;
+    return c;
+  }
+
+  function earliestFor(it, T){
+    for (var i = 1; i <= 21; i++){
+      var d = addDays(TODAY, i);
+      if (isoOf(d) > MAX) break;
+      if (bookable(it, d, T)) return d;
+    }
+    return null;
+  }
+
+  function cardHTML(it, D, adv, T, mode){
+    var h = '<article class="fc', bdg;
+    if (mode === "reserved"){ h += ' g-res'; bdg = '<span class="fc-bdg b-ok">예약 확정</span>'; }
+    else if (mode === "unknown"){ h += ' g-unk'; bdg = '<span class="fc-bdg b-warn">확인 필요</span>'; }
+    else if (it.advance === 0){ bdg = '<span class="fc-bdg b-ok">바로 방문</span>'; }
+    else if (adv.level === "late"){ h += ' g-late'; bdg = '<span class="fc-bdg b-red">예약 늦음</span>'; }
+    else { bdg = '<span class="fc-bdg b-blue">' + it.bookType + '</span>'; }
+    h += '">';
+    h += '<div class="fc-hd"><div class="fc-name"><a href="#' + it.m + '">' + it.name + '</a><span class="plat">' + it.platform + '</span></div>' + bdg + '</div>';
+
+    if (mode === "reserved"){
+      h += '<div class="fc-line ok"><i>🔒</i><span><b>' + it.reserved.label + ' 예약 완료</b>' +
+           (T !== null && it.reserved.time !== hhmm(T) ? ' · 고른 시각 ' + hhmm(T) + ' 교신 아님' : '') + '</span></div>';
+    } else if (mode === "unknown"){
+      h += '<div class="fc-line warn"><i>❔</i><span><b>' + WEEK[D.getDay()] + '요일 영업 여부 확인이 안 됐어</b> — 전화로 먼저 물어봐 (' + it.timeLabel + ')</span></div>';
+    } else {
+      h += '<div class="fc-line ok"><i>⏰</i><span><b>' + (T !== null ? hhmm(T) + ' 가능' : '이 날 가능') + '</b> · 체험 가능 ' + it.timeLabel + ' · ' + it.dayLabel + '</span></div>';
+    }
+
+    h += '<div class="fc-line"><i>🎁</i><span>' + it.benefit + '</span></div>';
+    h += '<div class="fc-line"><i>📅</i><span>리뷰 마감 ' + mdOf(parseISO(it.deadline)) + '(' + WEEK[parseISO(it.deadline).getDay()] + ') · ' + ddayText(it.deadline) + '</span></div>';
+
+    if (mode === "reserved"){
+      h += '<div class="fc-line"><i>📞</i><span>예약 방식 ' + it.bookType + '</span></div>';
+    } else {
+      h += '<div class="fc-line"><i>📞</i><span><b>' + it.bookType + '</b> · ' + it.book + '</span></div>';
+      if (mode === "unknown"){
+        h += '<div class="fc-line warn"><i>➜</i><span>' + it.advance + '~3일 전 예약 필수 · 당일 불가</span></div>';
+      } else {
+        var cls = adv.level === "late" ? " late" : (adv.level === "ok" ? " ok" : " warn");
+        var extra = "";
+        if (adv.level === "late"){
+          var e = earliestFor(it, T);
+          if (e) extra = ' → 가장 빠른 가능일 <button type="button" class="qchip" data-date="' + isoOf(e) + '" data-time="' + (T !== null ? hhmm(T) : "") + '">' + mdwOf(e) + '</button>';
+        }
+        h += '<div class="fc-line' + cls + '"><i>➜</i><span>' + adv.text + extra + '</span></div>';
+      }
+    }
+
+    h += '<div class="fc-act"><a class="lnk" href="#' + it.m + '">상세·링크</a>';
+    if (it.tel) h += '<a class="lnk" href="tel:' + it.tel + '">전화 ' + it.telLabel + '</a>';
+    h += '<a class="lnk" href="' + it.map + '" target="_blank" rel="noopener">네이버지도</a></div>';
+    return h + '</article>';
+  }
+
+  function renderDateChips(){
+    var list = [{ d: TODAY, t: "오늘" }, { d: addDays(TODAY, 1), t: "내일" }];
+    [5, 6, 0].forEach(function(w){
+      var delta = (w - TODAY.getDay() + 7) % 7;
+      if (delta === 0) delta = 7;
+      list.push({ d: addDays(TODAY, delta), t: "이번 " + WEEK[w] });
+    });
+    var h = "";
+    list.forEach(function(x){
+      var s = isoOf(x.d);
+      if (s < MIN || s > MAX) return;
+      h += '<button type="button" class="qchip" data-date="' + s + '">' + x.t + ' <b>' + mdOf(x.d) + '</b></button>';
+    });
+    dateQ.innerHTML = h;
+  }
+
+  var TIMES = ["12:00","13:00","14:00","15:00","17:00","18:00","18:30","19:00","20:00","21:00"];
+  function renderTimeChips(){
+    var cur = timeEl.value, h = '<button type="button" class="qchip" data-time="">시간 무관</button>';
+    TIMES.forEach(function(t){ h += '<button type="button" class="qchip" data-time="' + t + '">' + t + '</button>'; });
+    timeQ.innerHTML = h;
+  }
+
+  function markActive(){
+    var ds = dateEl.value, ts = timeEl.value;
+    Array.prototype.forEach.call(dateQ.querySelectorAll("[data-date]"), function(b){
+      b.classList.toggle("on", b.getAttribute("data-date") === ds);
+    });
+    Array.prototype.forEach.call(timeQ.querySelectorAll("[data-time]"), function(b){
+      b.classList.toggle("on", b.getAttribute("data-time") === ts);
+    });
+  }
+
+  function renderWeek(){
+    var T = timeEl.value ? toMin(timeEl.value) : null, h = "";
+    for (var i = 0; i < 7; i++){
+      var d = addDays(TODAY, i), c = countBookable(d, T);
+      h += '<button type="button" class="wchip' + (c ? "" : " zero") + (isoOf(d) === dateEl.value ? " on" : "") +
+           '" data-date="' + isoOf(d) + '"><span>' + mdOf(d) + " " + WEEK[d.getDay()] + '</span><b>' + c + '곳</b></button>';
+    }
+    weekEl.innerHTML = h;
+  }
+
+  function sugHTML(T){
+    var out = [];
+    for (var i = 1; i <= 14 && out.length < 4; i++){
+      var d = addDays(TODAY, i);
+      if (isoOf(d) > MAX) break;
+      var c = countBookable(d, T);
+      if (c) out.push('<button type="button" class="qchip" data-date="' + isoOf(d) + '">' + mdwOf(d) + ' <b>' + c + '곳</b></button>');
+    }
+    return out.length ? '<div class="sug"><span>예약 가능한 다른 날</span><div class="qchips">' + out.join("") + '</div></div>' : "";
+  }
+
+  function render(){
+    var ds = dateEl.value, ts = timeEl.value;
+    if (!ds){ resEl.innerHTML = '<p class="fempty">날짜를 골라줘 — 그날 갈 수 있는 곳을 골라줄게.</p>'; return; }
+    if (ds < MIN || ds > MAX || String(parseISO(ds)) === "Invalid Date"){
+      resEl.innerHTML = '<p class="fempty">이 달력은 <b>2026년 12월</b> 데이터야. <b>12/1~12/31</b> 사이 날짜로 골라줘.</p>';
+      return;
+    }
+    var D = parseISO(ds), day = D.getDay();
+    var T = ts ? toMin(ts) : null;
+    var possible = [], resToday = [], resOther = [], otherTime = [], closed = [], unknown = [], past = [];
+
+    ITEMS.forEach(function(it){
+      if (it.reserved){
+        if (it.reserved.date === ds) resToday.push(it); else resOther.push(it);
+        return;
+      }
+      if (parseISO(it.deadline) < D){ past.push(it); return; }
+      if (HOLIDAY[ds]){ closed.push({ it: it, why: HOLIDAY[ds] + " 공휴일은 체험 불가" }); return; }
+      if ((it.unknownDays || []).indexOf(day) >= 0){ unknown.push(it); return; }
+      if (it.days.indexOf(day) < 0){ closed.push({ it: it, why: "이 요일 불가 (가능: " + it.dayLabel + ")" }); return; }
+      if (T !== null && !inRange(it, T)){ otherTime.push(it); return; }
+      possible.push({ it: it, adv: advice(it, D) });
+    });
+
+    var rank = function(l){ return l === "ok" ? 0 : (l === "warn" ? 1 : 2); };
+    possible.sort(function(a, b){
+      var r = rank(a.adv.level) - rank(b.adv.level);
+      return r ? r : (parseISO(a.it.deadline) - parseISO(b.it.deadline));
+    });
+
+    var h = "";
+    var lateN = possible.filter(function(x){ return x.adv.level === "late"; }).length;
+    h += '<div class="res-top"><span class="whenline">' + mdwOf(D) + (T !== null ? " " + hhmm(T) : " · 시간 무관") + '</span><span class="cnt">' +
+         (possible.length ? '조건 맞는 곳 <b>' + possible.length + '곳</b>' + (lateN ? ' · 예약 늦음 ' + lateN + '곳' : '') : '조건 맞는 곳 <b>없음</b>') +
+         (resToday.length ? ' · 예약 확정 ' + resToday.length + '곳' : '') + '</span></div>';
+
+    if (possible.length){
+      h += '<div class="grp"><h3>✅ 이 날 갈 수 있는 곳 <span class="n2">' + possible.length + '</span></h3>';
+      possible.forEach(function(x){ h += cardHTML(x.it, D, x.adv, T, "ok"); });
+      h += '</div>';
+    } else {
+      h += '<p class="fempty">이 날·시각에 조건이 맞는 체험단이 없어.' + (T !== null ? ' 시간을 바꿔보거나' : '') + ' 아래에서 다른 날을 골라봐.</p>' + sugHTML(T);
+    }
+
+    if (resToday.length){
+      h += '<div class="grp"><h3>🔒 이미 예약 확정 <span class="n2">' + resToday.length + '</span></h3>';
+      resToday.forEach(function(it){ h += cardHTML(it, D, null, T, "reserved"); });
+      h += '</div>';
+    }
+
+    if (unknown.length){
+      h += '<div class="grp"><h3>❔ 확인이 필요해 <span class="n2">' + unknown.length + '</span></h3>';
+      unknown.forEach(function(it){ h += cardHTML(it, D, null, T, "unknown"); });
+      h += '</div>';
+    }
+
+    if (otherTime.length){
+      h += '<details class="fold"><summary>🕐 이 날은 되는데 이 시각은 안 돼 <span class="n2">' + otherTime.length + '</span></summary><ul>';
+      otherTime.forEach(function(it){
+        h += '<li><b>' + it.name + '</b> <span class="why">— 가능 시간 ' + it.timeLabel + ' (' + it.dayLabel + ')</span></li>';
+      });
+      h += '</ul></details>';
+    }
+
+    if (closed.length){
+      h += '<details class="fold"><summary>🚫 이 날은 안 되는 곳 <span class="n2">' + closed.length + '</span></summary><ul>';
+      closed.forEach(function(x){
+        h += '<li><b>' + x.it.name + '</b> <span class="why">— ' + x.why + '</span></li>';
+      });
+      h += '</ul></details>';
+    }
+
+    if (past.length){
+      h += '<details class="fold"><summary>⌛ 리뷰 마감이 지나서 제외 <span class="n2">' + past.length + '</span></summary><ul>';
+      past.forEach(function(it){
+        h += '<li><b>' + it.name + '</b> <span class="why">— 마감 ' + mdwOf(parseISO(it.deadline)) + ' 지남</span></li>';
+      });
+      h += '</ul></details>';
+    }
+
+    var otherList = resOther.concat(NONVISIT.map(function(n){ return { name: n.name, platform: n.platform, deadline: n.deadline, note: n.note }; }));
+    if (otherList.length){
+      h += '<details class="fold"><summary>📦 방문형 아님·다른 날 확정 <span class="n2">' + otherList.length + '</span></summary><ul>';
+      resOther.forEach(function(it){
+        h += '<li><b>' + it.name + '</b> <span class="why">— 이미 ' + it.reserved.label + ' 예약 확정</span></li>';
+      });
+      NONVISIT.forEach(function(n){
+        h += '<li><b>' + n.name + '</b> <span class="why">— ' + n.platform + ' · ' + (n.deadline ? '마감 ' + mdOf(parseISO(n.deadline)) : '마감일 없음') + ' · ' + n.note + '</span></li>';
+      });
+      h += '</ul></details>';
+    }
+
+    h += '<p class="wcap">카드를 누르면 상세·신청 링크가 열리고, 위 달력은 그대로 쓸 수 있어. 바이운(11/18 마감)은 기간이 지나 빠졌어.</p>';
+    resEl.innerHTML = h;
+  }
+
+  function renderAll(){ markActive(); renderWeek(); render(); }
+
+  document.addEventListener("click", function(e){
+    var el = e.target && e.target.closest ? e.target.closest("[data-date],[data-time]") : null;
+    if (!el) return;
+    if (el.hasAttribute("data-date")) dateEl.value = el.getAttribute("data-date");
+    if (el.hasAttribute("data-time") && el.getAttribute("data-time")) timeEl.value = el.getAttribute("data-time");
+    renderAll();
+  });
+
+  dateEl.addEventListener("change", renderAll);
+  dateEl.addEventListener("input", renderAll);
+  timeEl.addEventListener("change", renderAll);
+  timeEl.addEventListener("input", renderAll);
+
+  var fold = document.getElementById("findFold");
+  if (fold) fold.addEventListener("click", function(){
+    var c = document.getElementById("find").classList.toggle("collapsed");
+    fold.textContent = c ? "펼치기" : "접기";
+    fold.setAttribute("aria-expanded", c ? "false" : "true");
+  });
+
+  dateEl.value = isoOf(TODAY);
+  timeEl.value = "19:00";
+  renderDateChips();
+  renderTimeChips();
+  renderAll();
+  window.__expFilter = { render: renderAll, today: isoOf(TODAY), items: ITEMS };
+})();
+</script>
 </body>
 </html>
