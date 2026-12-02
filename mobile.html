@@ -15,12 +15,17 @@
 <div class="wrap">
   <div class="col">
     <h2>iPhone 390×844 · 첫 화면</h2>
-    <div class="phone"><iframe src="./?m=1" width="390" height="844"></iframe></div>
+    <div class="phone"><iframe width="390" height="844" data-u="1"></iframe></div>
   </div>
   <div class="col">
     <h2>iPhone 390폭 · 필터 결과까지</h2>
-    <div class="phone"><iframe src="./?m=2" width="390" height="1500"></iframe></div>
+    <div class="phone"><iframe width="390" height="1500" data-u="2"></iframe></div>
   </div>
 </div>
+<script>
+  document.querySelectorAll("iframe").forEach(function(f){
+    f.src = "./?m=" + f.getAttribute("data-u") + "&t=" + Date.now();
+  });
+</script>
 </body>
 </html>
