@@ -1493,7 +1493,7 @@
       benefit:"5만원 체험권 (칵테일 1 + 안주 1 + 빠라라샷 2잔)",
       deadline:"2026-12-22", days:[1,2,3,4,5,6], unknownDays:[0], dayLabel:"월~토 (일요일 미확인)",
       ranges:[[1080,1410]], timeLabel:"18:00~23:30",
-      advance:2, noSameDay:true, bookType:"전화 예약", book:"전화 예약 · 2~3일 전 필수 · 당일 예약 불가",
+      advance:2, noSameDay:true, bookType:"전화 예약", book:"2~3일 전 필수 · 당일 예약 불가",
       reserved:null,
       tel:"01075729809", telLabel:"010-7572-9809",
       campaign:"https://xn--939au0g4vj8sq.net/mypage",
@@ -1598,7 +1598,7 @@
 
     if (mode === "reserved"){
       h += '<div class="fc-line ok"><i>🔒</i><span><b>' + it.reserved.label + ' 예약 완료</b>' +
-           (T !== null && it.reserved.time !== hhmm(T) ? ' · 고른 시각 ' + hhmm(T) + ' 교신 아님' : '') + '</span></div>';
+           (T !== null && it.reserved.time !== hhmm(T) ? ' · 고른 시각(' + hhmm(T) + ')과 달라' : '') + '</span></div>';
     } else if (mode === "unknown"){
       h += '<div class="fc-line warn"><i>❔</i><span><b>' + WEEK[D.getDay()] + '요일 영업 여부 확인이 안 됐어</b> — 전화로 먼저 물어봐 (' + it.timeLabel + ')</span></div>';
     } else {
